@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Parallax Hotel — luxury stays with city views, pool, and exceptional service. Book your stay online." />
+  <meta name="theme-color" content="#050609" />
+  <title>Rolling Stars Cottages & Lounge — Book Your Stay</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Rolling Stars Cottages & Lounge</div>
+    <nav class="nav">
+      <a href="#hero">Home</a>
+      <a href="#booking">Book</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="dashboard.html" class="nav-login-btn nav-dashboard-link">My Bookings</a>
+      <button class="nav-login-btn" id="open-login">Login</button>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image: url('https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg');">
+        <div class="hero-content">
+          <h1>Luxury Redefined</h1>
+          <p>Experience comfort with a city skyline view.</p>
+          <button class="primary-btn" data-scroll-target="#booking">Book Now</button>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg');">
+        <div class="hero-content">
+          <h1>Relax &amp; Unwind</h1>
+          <p>Spacious suites designed for your peace of mind.</p>
+          <button class="primary-btn" data-scroll-target="#rooms">View Rooms</button>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('https://images.pexels.com/photos/237371/pexels-photo-237371.jpeg');">
+        <div class="hero-content">
+          <h1>Resort-Style Pool</h1>
+          <p>Sun, water, and cocktails at your fingertips.</p>
+          <button class="primary-btn" data-scroll-target="#gallery">View Gallery</button>
+        </div>
+      </div>
+      <button class="hero-arrow hero-prev">&#10094;</button>
+      <button class="hero-arrow hero-next">&#10095;</button>
+    </div>
+  </section>
+
+  <section id="booking" class="booking">
+    <div class="section-header">
+      <h2>Book Your Stay</h2>
+      <p>Choose your dates and room preferences.</p>
+    </div>
+    <form id="booking-form" class="booking-form">
+      <div class="form-group form-group-span-2">
+        <label for="guest-name">Your name</label>
+        <input type="text" id="guest-name" name="guestName" required placeholder="Full name" />
+      </div>
+      <div class="form-group form-group-span-2">
+        <label for="guest-email">Email</label>
+        <input type="email" id="guest-email" name="email" required placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="checkin">Check-in</label>
+        <input type="date" id="checkin" name="checkin" required />
+      </div>
+      <div class="form-group">
+        <label for="checkout">Check-out</label>
+        <input type="date" id="checkout" name="checkout" required />
+      </div>
+      <div class="form-group">
+        <label for="guests">Guests</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" value="2" required />
+      </div>
+      <div class="form-group">
+        <label for="room-type">Room Type</label>
+        <select id="room-type" name="roomType" required>
+          <option value="">Select type</option>
+          <option value="standard">Standard</option>
+          <option value="deluxe">Deluxe</option>
+          <option value="suite">Suite</option>
+        </select>
+      </div>
+      <button type="submit" class="primary-btn full-width">Confirm Booking</button>
+      <p id="booking-message" class="booking-message"></p>
+    </form>
+  </section>
+
+  <section id="rooms" class="rooms">
+    <div class="section-header">
+      <h2>Our Rooms</h2>
+      <p>Use filters to find the perfect room for you.</p>
+    </div>
+
+    <div class="rooms-filters">
+      <div class="form-group">
+        <label for="filter-type">Room Type</label>
+        <select id="filter-type">
+          <option value="all">All</option>
+          <option value="standard">Standard</option>
+          <option value="deluxe">Deluxe</option>
+          <option value="suite">Suite</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filter-price">Max Price ($/night)</label>
+        <input type="range" id="filter-price" min="80" max="450" value="450" />
+        <span id="filter-price-value">$450</span>
+      </div>
+      <div class="form-group">
+        <label for="filter-capacity">Min Guests</label>
+        <input type="number" id="filter-capacity" min="1" max="6" value="1" />
+      </div>
+    </div>
+
+    <div id="rooms-list" class="rooms-list">
+      <!-- Rooms populated by JavaScript -->
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="section-header">
+      <h2>Photo Gallery</h2>
+      <p>Click an image to view it larger.</p>
+    </div>
+    <div class="gallery-grid">
+      <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg" alt="Lobby" class="gallery-item" />
+      <img src="https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg" alt="Room" class="gallery-item" />
+      <img src="https://images.pexels.com/photos/271639/pexels-photo-258154.jpeg" alt="Suite" class="gallery-item" />
+      <img src="https://images.pexels.com/photos/1571458/pexels-photo-1571458.jpeg" alt="Pool" class="gallery-item" />
+      <img src="https://images.pexels.com/photos/262048/pexels-photo-262048.jpeg" alt="Restaurant" class="gallery-item" />
+      <img src="https://images.pexels.com/photos/26139/pexels-photo-26139.jpg" alt="Lounge" class="gallery-item" />
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials">
+    <div class="section-header">
+      <h2>Guest Testimonials</h2>
+      <p>What our guests say about their stay.</p>
+    </div>
+    <div class="testimonials-slider">
+      <button class="testi-arrow testi-prev">&#10094;</button>
+      <div class="testi-track">
+        <article class="testi-slide active">
+          <p class="testi-text">"The staff were incredibly attentive and the views from our suite were breathtaking. We'll definitely be back!"</p>
+          <p class="testi-author">— Emma & Daniel, Anniversary Trip</p>
+          <p class="testi-rating">★★★★★</p>
+        </article>
+        <article class="testi-slide">
+          <p class="testi-text">"Best hotel pool I've ever seen. The cocktails by the water and sunset skyline were unreal."</p>
+          <p class="testi-author">— Marcus, Weekend Getaway</p>
+          <p class="testi-rating">★★★★★</p>
+        </article>
+        <article class="testi-slide">
+          <p class="testi-text">"Super comfy beds, quiet rooms, and a five-star breakfast every morning. Perfect for business travel."</p>
+          <p class="testi-author">— Aisha, Business Traveler</p>
+          <p class="testi-rating">★★★★☆</p>
+        </article>
+      </div>
+      <button class="testi-arrow testi-next">&#10095;</button>
+      <div class="testi-dots">
+        <button class="testi-dot active" data-index="0"></button>
+        <button class="testi-dot" data-index="1"></button>
+        <button class="testi-dot" data-index="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="section-header">
+      <h2>Contact & Location</h2>
+      <p>We're here to help you 24/7.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <h3>Contact</h3>
+        <p><strong>Phone:</strong> +(256) 709596556</p>
+        <p><strong>Email:</strong> rollingstars33@gmail.com</p>
+        <p><strong>Address:</strong> War, Zombo District, Uganda</p>
+      </div>
+      <div>
+        <h3>Quick Message</h3>
+        <form class="contact-form">
+          <div class="form-group">
+            <label for="contact-name">Name</label>
+            <input type="text" id="contact-name" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input type="email" id="contact-email" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="primary-btn full-width">Send</button>
+        </form>
+      </div>
+      <div class="map-wrapper">
+        <h3>Find Us</h3>
+        <div class="map-embed">
+          <iframe
+            title="Zombo District — War, Uganda"
+            src="https://www.google.com/maps?q=War,+Zombo+District,+Uganda&amp;z=11&amp;output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Rolling Stars Cottages & Lounge. All rights reserved.</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close">&times;</button>
+      <img id="lightbox-image" src="" alt="Large view" />
+    </div>
+  </div>
+
+  <div id="login-modal" class="login-modal">
+    <div class="login-content">
+      <button class="login-close" id="close-login">&times;</button>
+      <h2>Guest Login</h2>
+      <p class="login-subtitle">Use this demo login to manage your imaginary bookings.</p>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" minlength="4" required />
+        </div>
+        <button type="submit" class="primary-btn full-width">Log In</button>
+        <p id="login-message" class="login-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[
+  {
+    "id": 3,
+    "name": "ODODNG",
+    "email": "jefersonodong1@gmail.com",
+    "message": "To be used",
+    "timestamp": "2026-04-10T23:27:18.023Z",
+    "read": false,
+    "replied": false
+  },
+  {
+    "id": 2,
+    "name": "ODODNG",
+    "email": "jefersonodong1@gmail.com",
+    "message": "Help me out with something I need to know about booking",
+    "timestamp": "2026-04-10T23:23:44.351Z",
+    "read": false,
+    "replied": false
+  },
+  {
+    "id": 1,
+    "name": "ODODNG",
+    "email": "jefersonodong1@gmail.com",
+    "message": "I want to know when the next visit is best",
+    "timestamp": "2026-04-10T23:14:00.129Z",
+    "read": false,
+    "replied": false
+  }
+]

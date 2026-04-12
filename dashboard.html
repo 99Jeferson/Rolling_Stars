@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Dashboard — Rolling Stars Cottages & Lounge</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+</head>
+<body class="dashboard-page">
+  <header class="site-header">
+    <div class="logo">
+      <a href="index.html">Rolling Stars Cottages & Lounge</a>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="index.html#booking">Book</a>
+      <a href="dashboard.html" class="nav-active">My Bookings</a>
+      <a href="index.html#contact">Contact</a>
+      <button class="nav-login-btn" id="btn-logout">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <h1>Booking Dashboard</h1>
+      <p>View and manage your bookings.</p>
+    </div>
+
+    <div class="dashboard-filter">
+      <div class="form-group">
+        <label for="filter-email">Filter by your email</label>
+        <input type="email" id="filter-email" placeholder="Enter email to see your bookings" />
+      </div>
+      <button type="button" class="primary-btn" id="btn-load">Load Bookings</button>
+      <button type="button" class="primary-btn primary-btn-outline" id="btn-all">Show All</button>
+    </div>
+
+    <p id="dashboard-message" class="dashboard-message"></p>
+    <div id="dashboard-table-wrap" class="dashboard-table-wrap">
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>Guest</th>
+            <th>Email</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Guests</th>
+            <th>Room</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="dashboard-tbody">
+        </tbody>
+      </table>
+    </div>
+    <p id="dashboard-empty" class="dashboard-empty" style="display: none;">No bookings found. <a href="index.html#booking">Make a booking</a>.</p>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
