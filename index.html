@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Parallax Hotel — luxury stays with city views, pool, and exceptional service. Book your stay online." />
+  <meta name="theme-color" content="#050609" />
+  <title>Rolling Star Cottages & Lounge — Book Your Stay</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Rolling Star Cottages &amp; Lounge</div>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="main-navigation" aria-label="Main navigation">
+      <a href="#hero">Home</a>
+      <a href="booking.html" class="nav-primary-link">Book</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#videos">Videos</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html" class="nav-login-btn nav-dashboard-link" id="staff-portal-link" hidden>Staff Portal</a>
+      <button class="nav-login-btn" id="open-login" hidden>Staff Login</button>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image: url('images_vids/IMG-20260404-WA0070.jpg');">
+        <div class="hero-content">
+          <h1>Rolling Star Cottages</h1>
+          <p>Experience authentic comfort and hospitality.</p>
+          <button class="primary-btn" data-scroll-target="#booking">Book Now</button>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('images_vids/IMG-20260404-WA0074.jpg');">
+        <div class="hero-content">
+          <h1>Premium Accommodation</h1>
+          <p>World-class service in a homely setting.</p>
+          <button class="primary-btn" data-scroll-target="#rooms">View Rooms</button>
+        </div>
+      </div>
+      <div class="hero-slide" style="background-image: url('images_vids/IMG-20260404-WA0076.jpg');">
+        <div class="hero-content">
+          <h1>The Perfect Escape</h1>
+          <p>Discover peace and relaxation with us.</p>
+          <button class="primary-btn" data-scroll-target="#gallery">View Gallery</button>
+        </div>
+      </div>
+      <button class="hero-arrow hero-prev">&#10094;</button>
+      <button class="hero-arrow hero-next">&#10095;</button>
+    </div>
+  </section>
+
+  <section id="booking" class="booking">
+    <div class="section-header">
+      <p class="eyebrow">Reservations</p>
+      <h2>Book Your Stay</h2>
+      <p>Choose your dates and room preferences.</p>
+    </div>
+    <form id="booking-form" class="booking-form">
+      <div class="form-group form-group-span-2"><label for="guest-name">Your name</label><input type="text" id="guest-name" name="guestName" required autocomplete="name" placeholder="Full name" /></div>
+      <div class="form-group form-group-span-2"><label for="guest-email">Email</label><input type="email" id="guest-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" /></div>
+      <div class="form-group"><label for="checkin">Check-in</label><input type="text" id="checkin" name="checkin" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
+      <div class="form-group"><label for="checkout">Check-out</label><input type="text" id="checkout" name="checkout" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
+      <div class="form-group"><label for="guests">Guests</label><input type="number" id="guests" name="guests" min="1" max="10" value="2" required inputmode="numeric" /></div>
+      <div class="form-group"><label for="room-type">Room Type</label><select id="room-type" name="roomType" required><option value="">Select type</option><option value="standard">Standard</option><option value="deluxe">Deluxe</option><option value="suite">Suite</option></select></div>
+      <div class="form-group"><label for="room-number">Room Number</label><select id="room-number" name="roomNumber" required><option value="">Select a room</option></select></div>
+      <div class="form-group"><label for="customer-phone">Phone Number</label><input type="tel" id="customer-phone" name="customerPhone" required autocomplete="tel" inputmode="tel" placeholder="2567XXXXXXXX" /></div>
+      <div class="form-group"><label for="payment-method">Mobile Money Provider</label><select id="payment-method" name="paymentMethod" required><option value="">Select provider</option><option value="mtn">MTN Mobile Money</option><option value="airtel">Airtel Money</option></select></div>
+      <button type="submit" class="primary-btn full-width">Confirm Booking</button>
+      <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="rooms" class="rooms">
+    <div class="section-header">
+      <h2>Our Rooms</h2>
+      <p>Use filters to find the perfect room for you.</p>
+    </div>
+
+    <div class="rooms-filters">
+      <div class="form-group">
+        <label for="filter-type">Room Type</label>
+        <select id="filter-type">
+          <option value="all">All</option>
+          <option value="standard">Standard</option>
+          <option value="deluxe">Deluxe</option>
+          <option value="suite">Suite</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filter-price">Max Price (UGX/night)</label>
+        <input type="range" id="filter-price" min="250000" max="1500000" value="1500000" />
+        <span id="filter-price-value">UGX 1,500,000</span>
+      </div>
+      <div class="form-group">
+        <label for="filter-capacity">Min Guests</label>
+        <input type="number" id="filter-capacity" min="1" max="6" value="1" />
+      </div>
+    </div>
+
+    <div id="rooms-list" class="rooms-list">
+      <!-- Rooms populated by JavaScript -->
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery">
+    <div class="section-header">
+      <h2>Photo Gallery</h2>
+      <p>Click an image to view it larger.</p>
+    </div>
+    <div class="gallery-grid">
+      <img src="images_vids/IMG-20260407-WA0059.jpg" alt="Rolling Star Cottages" class="gallery-item" loading="lazy" decoding="async" />
+      <img src="images_vids/IMG-20260407-WA0060.jpg" alt="Lounge Area" class="gallery-item" loading="lazy" decoding="async" />
+      <img src="images_vids/IMG-20260407-WA0061.jpg" alt="Property View" class="gallery-item" loading="lazy" decoding="async" />
+      <img src="images_vids/IMG-20260407-WA0062.jpg" alt="Facilities" class="gallery-item" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <section id="videos" class="videos">
+    <div class="section-header">
+      <h2>Virtual Tour & Videos</h2>
+      <p>Get a closer look at Rolling Star Cottages &amp; Lounge.</p>
+    </div>
+    <div class="videos-grid">
+      <div class="video-item">
+        <video controls poster="images_vids/IMG-20260409-WA0014.jpg" class="video-player">
+          <source src="images_vids/VID-20260407-WA0063.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <h3>Property Tour</h3>
+        <p>Experience our beautiful cottages and facilities in this exclusive guided tour.</p>
+      </div>
+      <div class="video-item">
+        <div class="video-embed-wrapper">
+          <iframe class="video-player" src="https://www.youtube.com/embed/o9_6iznYdmU" title="Rolling Star Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <h3>Rolling Star Moments</h3>
+        <p>Watch a special showcase of unforgettable moments at Rolling Star. More videos are coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials">
+    <div class="section-header">
+      <h2>Guest Testimonials</h2>
+      <p>What our guests say about their stay.</p>
+    </div>
+    <div class="testimonials-slider">
+      <button class="testi-arrow testi-prev">&#10094;</button>
+      <div class="testi-track">
+        <article class="testi-slide active">
+          <p class="testi-text">"The staff were incredibly attentive and the views from our suite were breathtaking. We'll definitely be back!"</p>
+          <p class="testi-author">— Emma & Daniel, Anniversary Trip</p>
+          <p class="testi-rating">★★★★★</p>
+        </article>
+        <article class="testi-slide">
+          <p class="testi-text">"Best hotel pool I've ever seen. The cocktails by the water and sunset skyline were unreal."</p>
+          <p class="testi-author">— Marcus, Weekend Getaway</p>
+          <p class="testi-rating">★★★★★</p>
+        </article>
+        <article class="testi-slide">
+          <p class="testi-text">"Super comfy beds, quiet rooms, and a five-star breakfast every morning. Perfect for business travel."</p>
+          <p class="testi-author">— Aisha, Business Traveler</p>
+          <p class="testi-rating">★★★★☆</p>
+        </article>
+      </div>
+      <button class="testi-arrow testi-next">&#10095;</button>
+      <div class="testi-dots">
+        <button class="testi-dot active" data-index="0"></button>
+        <button class="testi-dot" data-index="1"></button>
+        <button class="testi-dot" data-index="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact contact-preview">
+    <div class="section-header">
+      <p class="eyebrow">Visit or contact us</p>
+      <h2>Need help planning your stay?</h2>
+      <p>Use our dedicated contact page for phone details, directions, and a quick message form.</p>
+    </div>
+    <div class="booking-preview-actions">
+      <a class="primary-btn" href="contact.html">Contact &amp; Directions</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Rolling Star Cottages & Lounge. All rights reserved.</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close">&times;</button>
+      <img id="lightbox-image" src="" alt="Large view" />
+    </div>
+  </div>
+
+  <div id="login-modal" class="login-modal">
+    <div class="login-content">
+      <button class="login-close" id="close-login">&times;</button>
+      <h2>Access Your Account</h2>
+      <p class="login-subtitle">Enter the admin email to access the booking dashboard. Guest booking details are not available here.</p>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="your@email.com" />
+        </div>
+        <button type="submit" class="primary-btn full-width">Login</button>
+        <p style="font-size: 0.85rem; color: #666; margin-top: 12px; text-align: center;">
+          <strong>Guest?</strong> Enter the email linked to your booking.<br />
+          <strong>Staff?</strong> Enter your staff email address.
+        </p>
+        <p id="login-message" class="login-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize flatpickr on date inputs
+      const dateInputs = document.querySelectorAll('.datepicker');
+      if (dateInputs.length) {
+        flatpickr('.datepicker', {
+          dateFormat: 'd/m/Y',
+          minDate: 'today',
+          allowInput: true,
+          disableMobile: false,
+        });
+      }
+    });
+  </script>
+
+  <!-- Chatbot Widget -->
+  <style>
+    .chat-bubble {
+      position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px;
+      border-radius: 50%; background: #2563eb; color: #fff; border: none;
+      cursor: pointer; box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+      font-size: 24px; display: flex; align-items: center; justify-content: center;
+      z-index: 9999; transition: transform .2s, box-shadow .2s;
+    }
+    .chat-bubble:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,99,235,0.5); }
+    .chat-bubble.active { display: none; }
+    .chat-widget {
+      position: fixed; bottom: 24px; right: 24px; width: 360px; max-width: calc(100vw - 32px);
+      height: 520px; max-height: calc(100vh - 100px); background: #0f1219;
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6); display: none; flex-direction: column;
+      z-index: 9999; overflow: hidden;
+    }
+    .chat-widget.open { display: flex; }
+    .chat-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; background: #1a1f2e; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .chat-header h3 { font-size: 15px; color: #e2e8f0; margin: 0; }
+    .chat-close { background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer; padding: 0 4px; }
+    .chat-close:hover { color: #fff; }
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column;
+      gap: 8px; scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+    .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
+    .msg.bot { align-self: flex-start; background: #1e293b; color: #e2e8f0; border-bottom-left-radius: 4px; }
+    .msg.user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
+    .msg.typing { align-self: flex-start; background: #1e293b; color: #94a3b8; font-style: italic; }
+    .chat-input-area {
+      display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.06);
+      background: #0f1219;
+    }
+    .chat-input-area input {
+      flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
+      background: #1a1f2e; color: #e2e8f0; font-size: 13px; outline: none;
+    }
+    .chat-input-area input:focus { border-color: #2563eb; }
+    .chat-input-area input::placeholder { color: #64748b; }
+    .chat-send-btn {
+      padding: 10px 16px; border-radius: 8px; background: #2563eb; color: #fff;
+      border: none; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .chat-send-btn:hover { background: #1d4ed8; }
+    .chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .chat-footer {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      padding: 8px 12px; border-top: 1px solid rgba(255,255,255,0.04); background: #0a0c12;
+    }
+    .chat-footer a { color: #94a3b8; text-decoration: none; font-size: 12px; transition: color .2s; display: flex; align-items: center; gap: 4px; }
+    .chat-footer a:hover { color: #e2e8f0; }
+    .chat-footer svg { width: 18px; height: 18px; }
+    @media (max-width: 480px) {
+      .chat-widget { right: 8px; bottom: 8px; width: calc(100vw - 16px); height: calc(100vh - 100px); border-radius: 12px; }
+      .chat-bubble { right: 16px; bottom: 16px; }
+    }
+  </style>
+
+  <div class="chat-bubble" id="chatBubble" onclick="openChat()">💬</div>
+
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+      <h3>🤖 Rolling Star Assistant</h3>
+      <button class="chat-close" onclick="closeChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}">
+      <button class="chat-send-btn" id="chatSendBtn" onclick="sendMessage()">Send</button>
+    </div>
+    <div class="chat-footer" id="chatFooter">
+      <a id="whatsappLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a id="instagramLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a id="tiktokLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let chatOpen = false;
+    let socialData = null;
+
+    // Fetch social handles on load
+    fetch('/api/social').then(r => r.json()).then(d => {
+      socialData = d;
+      document.getElementById('whatsappLink').href = 'https://wa.me/' + d.whatsapp;
+      document.getElementById('instagramLink').href = 'https://instagram.com/' + d.instagram;
+      document.getElementById('tiktokLink').href = 'https://tiktok.com/@' + d.tiktok;
+    }).catch(() => {});
+
+    function openChat() {
+      chatOpen = true;
+      document.getElementById('chatBubble').classList.add('active');
+      document.getElementById('chatWidget').classList.add('open');
+      const msgs = document.getElementById('chatMessages');
+      if (!msgs.children.length) {
+        addMessage('bot', '👋 Hello! Welcome to Rolling Star Hotel. How can I help you today? You can ask me about rooms, pricing, booking, check-in times, or anything else. If you need live help, just tap the WhatsApp link below!');
+      }
+    }
+
+    function closeChat() {
+      chatOpen = false;
+      document.getElementById('chatBubble').classList.remove('active');
+      document.getElementById('chatWidget').classList.remove('open');
+    }
+
+    function addMessage(role, text) {
+      const msgs = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function addTypingIndicator() {
+      const msgs = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg typing';
+      div.id = 'typingIndicator';
+      div.textContent = 'Typing...';
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById('typingIndicator');
+      if (el) el.remove();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      addMessage('user', text);
+
+      const btn = document.getElementById('chatSendBtn');
+      btn.disabled = true;
+      addTypingIndicator();
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text }),
+        });
+        const data = await res.json();
+        removeTypingIndicator();
+        if (data.reply) addMessage('bot', data.reply);
+
+        // Add a WhatsApp suggestion link after bot response
+        if (data.social) {
+          const msgs = document.getElementById('chatMessages');
+          const waDiv = document.createElement('div');
+          waDiv.style.cssText = 'align-self:flex-start;margin-top:4px;';
+          const waLink = document.createElement('a');
+          waLink.href = 'https://wa.me/' + data.social.whatsapp + '?text=I%20have%20a%20question%20about%20my%20booking';
+          waLink.target = '_blank';
+          waLink.rel = 'noopener';
+          waLink.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:#25D366;color:#fff;text-decoration:none;font-size:12px;font-weight:600;';
+          waLink.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Continue on WhatsApp';
+          waDiv.appendChild(waLink);
+          msgs.appendChild(waDiv);
+          msgs.scrollTop = msgs.scrollHeight;
+        }
+      } catch (err) {
+        removeTypingIndicator();
+        addMessage('bot', 'Sorry, I had trouble connecting. Please try again or use the WhatsApp link below to speak with our team directly.');
+      }
+      btn.disabled = false;
+      input.focus();
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

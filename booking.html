@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Book your cottage or suite at Rolling Star Cottages & Lounge." />
+  <title>Book a Stay — Rolling Star Cottages & Lounge</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css" />
+</head>
+<body class="booking-page">
+  <header class="site-header">
+    <a class="logo" href="index.html">Rolling Star Cottages &amp; Lounge</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="main-navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="booking.html" class="nav-active">Book</a>
+      <a href="#booking-gallery">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="dashboard.html" class="nav-login-btn nav-dashboard-link" id="staff-portal-link" hidden>Staff Portal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="booking" class="booking booking-page-section">
+      <div class="section-header">
+        <h2>Book Your Stay</h2>
+        <p>Complete the details below. Fields marked as required help us secure the right room.</p>
+      </div>
+      <form id="booking-form" class="booking-form">
+        <div class="form-group form-group-span-2"><label for="guest-name">Your name</label><input type="text" id="guest-name" name="guestName" required autocomplete="name" placeholder="Full name" /></div>
+        <div class="form-group form-group-span-2"><label for="guest-email">Email</label><input type="email" id="guest-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" /></div>
+        <div class="form-group"><label for="checkin">Check-in</label><input type="text" id="checkin" name="checkin" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
+        <div class="form-group"><label for="checkout">Check-out</label><input type="text" id="checkout" name="checkout" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
+        <div class="form-group"><label for="guests">Guests</label><input type="number" id="guests" name="guests" min="1" max="10" value="2" required inputmode="numeric" /></div>
+        <div class="form-group"><label for="room-type">Room Type</label><select id="room-type" name="roomType" required><option value="">Select type</option><option value="standard">Standard</option><option value="deluxe">Deluxe</option><option value="suite">Suite</option></select></div>
+        <div class="form-group"><label for="room-number">Room Number</label><select id="room-number" name="roomNumber" required><option value="">Select a room</option></select></div>
+        <div class="form-group"><label for="customer-phone">Phone Number</label><input type="tel" id="customer-phone" name="customerPhone" required autocomplete="tel" inputmode="tel" placeholder="2567XXXXXXXX" /></div>
+        <div class="form-group"><label for="payment-method">Mobile Money Provider</label><select id="payment-method" name="paymentMethod" required><option value="">Select provider</option><option value="mtn">MTN Mobile Money</option><option value="airtel">Airtel Money</option></select></div>
+        <button type="submit" class="primary-btn full-width">Confirm Booking</button>
+        <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="booking-gallery" class="gallery booking-gallery">
+      <div class="section-header"><h2>See the cottages</h2><p>Explore the atmosphere before choosing your stay.</p></div>
+      <div class="gallery-grid">
+        <img src="images_vids/IMG-20260407-WA0059.jpg" alt="Rolling Star cottage exterior" class="gallery-item" loading="lazy" decoding="async" />
+        <img src="images_vids/IMG-20260407-WA0060.jpg" alt="Relaxing lounge area" class="gallery-item" loading="lazy" decoding="async" />
+        <img src="images_vids/IMG-20260407-WA0061.jpg" alt="Property view" class="gallery-item" loading="lazy" decoding="async" />
+        <img src="images_vids/IMG-20260407-WA0062.jpg" alt="Available facilities" class="gallery-item" loading="lazy" decoding="async" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>&copy; <span id="year"></span> Rolling Star Cottages &amp; Lounge.</p></footer>
+  <div id="lightbox" class="lightbox"><div class="lightbox-content"><button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button><img id="lightbox-image" src="" alt="Large gallery view" /></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.flatpickr) flatpickr('.datepicker', { dateFormat: 'd/m/Y', minDate: 'today', allowInput: true, disableMobile: false });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

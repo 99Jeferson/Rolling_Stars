@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Rolling Star Cottages & Lounge and find our location." />
+  <title>Contact — Rolling Star Cottages & Lounge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="contact-page">
+  <header class="site-header">
+    <a class="logo" href="index.html">Rolling Star Cottages &amp; Lounge</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="main-navigation" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="booking.html">Book</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="contact.html" class="nav-active">Contact</a>
+      <a href="dashboard.html" class="nav-login-btn nav-dashboard-link" id="staff-portal-link" hidden>Staff Portal</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero contact-page-hero">
+      <div class="page-hero-content">
+        <p class="eyebrow">Get in touch</p>
+        <h1>We are here to help</h1>
+        <p>Ask a question, plan a stay, or find directions to Rolling Star.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact contact-page-section">
+      <div class="section-header"><h2>Contact &amp; Location</h2><p>Reach us directly or send a quick message.</p></div>
+      <div class="contact-layout">
+        <aside class="contact-details">
+          <h3>Contact details</h3>
+          <div class="contact-detail"><span>Phone</span><a href="tel:+256709596556">+(256) 709596556</a></div>
+          <div class="contact-detail"><span>Email</span><a href="mailto:rollingstars33@gmail.com">rollingstars33@gmail.com</a></div>
+          <div class="contact-detail"><span>Address</span><p>War, Zombo District, Uganda</p></div>
+        </aside>
+
+        <form class="contact-form" autocomplete="on">
+          <h3>Send a quick message</h3>
+          <div class="form-group"><label for="contact-name">Name</label><input type="text" id="contact-name" required autocomplete="name" /></div>
+          <div class="form-group"><label for="contact-email">Email</label><input type="email" id="contact-email" required autocomplete="email" inputmode="email" /></div>
+          <div class="form-group"><label for="contact-message">Message</label><textarea id="contact-message" rows="5" required></textarea></div>
+          <button type="submit" class="primary-btn full-width">Send Message</button>
+        </form>
+
+        <div class="map-wrapper">
+          <h3>Find Us</h3>
+          <div class="map-embed">
+            <iframe title="Warr Main Market — Zombo District, Uganda" src="https://www.google.com/maps?q=Warr+main+market,+Zombo+District,+Uganda&amp;z=14&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>&copy; <span id="year"></span> Rolling Star Cottages &amp; Lounge.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>

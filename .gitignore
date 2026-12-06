@@ -1,0 +1,30 @@
+# Dependencies and tooling
+node_modules/
+.env
+.env.local
+.env.*.local
+
+# OS and editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build / deploy
+dist/
+build/
+.cache/
+
+# SQLite DB (optional: remove if you want to commit demo data)
+bookings.db
+# JSON bookings (optional: remove if you want to commit demo data)
+bookings.json
+
+# Optional: keep a clean repo if you add a backend later
+# __pycache__/
+# *.pyc
+# venv/
+.vercel
