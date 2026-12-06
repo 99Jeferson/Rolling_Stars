@@ -379,4 +379,20 @@ async function initDashboard() {
   }
 }
 
+fetch('/api/social')
+  .then((response) => response.ok ? response.json() : Promise.reject())
+  .then((social) => {
+    const links = {
+      'footer-whatsapp': `https://wa.me/${social.whatsapp || '256709596556'}`,
+      'footer-instagram': `https://instagram.com/${social.instagram || 'rollingstarscottages'}`,
+      'footer-tiktok': `https://www.tiktok.com/@${social.tiktok || 'rollingstarscottages'}`,
+      'footer-youtube': social.youtube || 'https://youtube.com/@RollingStarCottages'
+    };
+    Object.entries(links).forEach(([id, href]) => {
+      const element = document.getElementById(id);
+      if (element) element.href = href;
+    });
+  })
+  .catch(() => {});
+
 initDashboard();

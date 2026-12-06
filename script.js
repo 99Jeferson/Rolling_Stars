@@ -85,7 +85,6 @@ if (heroSlides.length > 0) {
 const bookingForm = document.getElementById("booking-form");
 const bookingMessage = document.getElementById("booking-message");
 const staffPortalLink = document.getElementById("staff-portal-link");
-const staffLoginBtn = document.getElementById("open-login");
 
 function parseDdMmYyyy(value) {
   if (!value) return null;
@@ -113,7 +112,6 @@ function syncStaffPortalVisibility() {
   const email = localStorage.getItem("userEmail");
   const showStaffPortal = role === "admin" && email === "rollingstars33@gmail.com";
   if (staffPortalLink) staffPortalLink.hidden = !showStaffPortal;
-  if (staffLoginBtn) staffLoginBtn.hidden = showStaffPortal;
 }
 
 syncStaffPortalVisibility();
@@ -804,84 +802,6 @@ if (contactForm) {
   });
 }
 
-const loginModal = document.getElementById("login-modal");
-const openLoginBtn = document.getElementById("open-login");
-const closeLoginBtn = document.getElementById("close-login");
-const loginForm = document.getElementById("login-form");
-const loginMessage = document.getElementById("login-message");
-
-function openLogin() {
-  if (!loginModal) return;
-  loginModal.classList.add("open");
-}
-
-function closeLogin() {
-  if (!loginModal) return;
-  loginModal.classList.remove("open");
-}
-
-if (openLoginBtn) {
-  openLoginBtn.addEventListener("click", openLogin);
-}
-
-if (closeLoginBtn) {
-  closeLoginBtn.addEventListener("click", closeLogin);
-}
-
-if (loginModal) {
-  loginModal.addEventListener("click", (e) => {
-    if (e.target === loginModal) {
-      closeLogin();
-    }
-  });
-}
-
-// Closed and finalized login form submission layout block
-if (loginForm && loginMessage) {
-  loginForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    loginMessage.className = "login-message";
-    const email = document.getElementById("login-email").value.trim();
-
-    if (!email) {
-      loginMessage.textContent = "Please enter your staff email address.";
-      loginMessage.classList.add("error");
-      return;
-    }
-
-    try {
-      const res = await fetch("/api/staff/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        loginMessage.textContent = data.error || "Invalid credentials.";
-        loginMessage.classList.add("error");
-        return;
-      }
-
-      // Commit tracking tokens directly to state store properties
-      localStorage.setItem("userRole", data.role || "staff");
-      localStorage.setItem("userEmail", email);
-      
-      loginMessage.textContent = "Authentication successful! Redirecting...";
-      loginMessage.classList.add("success");
-      
-      syncStaffPortalVisibility();
-      setTimeout(() => {
-        closeLogin();
-        window.location.reload();
-      }, 1500);
-    } catch (err) {
-      console.error("Staff login error:", err);
-      loginMessage.textContent = "Server communication failure.";
-      loginMessage.classList.add("error");
-    }
-  });
-}
 
 // =========================================================================
 //                  ADMINISTRATIVE & RECEPTION DESK INTEGRATIONS
@@ -997,3 +917,101 @@ document.addEventListener("visibilitychange", () => {
     availabilityRefreshTimer = setTimeout(checkAvailability, 300);
   }
 });
+
+function initFooterSocialLinks() {
+  fetch('/api/social')
+    .then((response) => response.ok ? response.json() : Promise.reject())
+    .then((social) => {
+      const whatsapp = document.getElementById('footer-whatsapp');
+      const instagram = document.getElementById('footer-instagram');
+      const tiktok = document.getElementById('footer-tiktok');
+      const youtube = document.getElementById('footer-youtube');
+      if (whatsapp) whatsapp.href = `https://wa.me/${social.whatsapp || '256709596556'}`;
+      if (instagram) instagram.href = `https://instagram.com/${social.instagram || 'rollingstarscottages'}`;
+      if (tiktok) tiktok.href = `https://www.tiktok.com/@${social.tiktok || 'rollingstarscottages'}`;
+      if (youtube) youtube.href = social.youtube || 'https://youtube.com/@RollingStarCottages';
+    })
+    .catch(() => {});
+}
+
+initFooterSocialLinks();
+
+const loginModal = document.getElementById("login-modal");
+const openLoginBtn = document.getElementById("open-login");
+const closeLoginBtn = document.getElementById("close-login");
+const loginForm = document.getElementById("login-form");
+const loginMessage = document.getElementById("login-message");
+
+function openLogin() {
+  if (!loginModal) return;
+  loginModal.hidden = false;
+  loginModal.classList.add("open");
+  document.body.classList.add("modal-open");
+  const emailInput = document.getElementById("login-email");
+  if (emailInput) setTimeout(() => emailInput.focus(), 50);
+}
+
+function closeLogin() {
+  if (!loginModal) return;
+  loginModal.classList.remove("open");
+  document.body.classList.remove("modal-open");
+  setTimeout(() => { loginModal.hidden = true; }, 200);
+}
+
+if (openLoginBtn) openLoginBtn.addEventListener("click", openLogin);
+if (closeLoginBtn) closeLoginBtn.addEventListener("click", closeLogin);
+
+if (loginModal) {
+  loginModal.addEventListener("click", (event) => {
+    if (event.target === loginModal) closeLogin();
+  });
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && loginModal && loginModal.classList.contains("open")) closeLogin();
+});
+
+if (loginForm && loginMessage) {
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    loginMessage.className = "login-message";
+
+    const emailInput = document.getElementById("login-email");
+    const email = emailInput ? emailInput.value.trim().toLowerCase() : "";
+    if (!email) {
+      loginMessage.textContent = "Please enter your staff email address.";
+      loginMessage.classList.add("error");
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        loginMessage.textContent = data.error || "Invalid staff credentials.";
+        loginMessage.classList.add("error");
+        return;
+      }
+
+      localStorage.setItem("sessionToken", data.sessionToken);
+      localStorage.setItem("userRole", data.role || "admin");
+      localStorage.setItem("userEmail", data.email || email);
+      loginMessage.textContent = "Login successful. Opening the dashboard...";
+      loginMessage.classList.add("success");
+      syncStaffPortalVisibility();
+      setTimeout(() => {
+        closeLogin();
+        window.location.href = "dashboard.html";
+      }, 700);
+    } catch (error) {
+      console.error("Staff login error:", error);
+      loginMessage.textContent = "Unable to reach the server. Please try again.";
+      loginMessage.classList.add("error");
+    }
+  });
+}

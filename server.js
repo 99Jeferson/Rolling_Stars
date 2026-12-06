@@ -81,6 +81,7 @@ const SMS_SENDER = process.env.SMS_SENDER || "RollingStars";
 const WHATSAPP_NUMBER = process.env.WHATSAPP_NUMBER || '256709596556';
 const INSTAGRAM_HANDLE = process.env.INSTAGRAM_HANDLE || 'rollingstarscottages';
 const TIKTOK_HANDLE = process.env.TIKTOK_HANDLE || 'rollingstarscottages';
+const YOUTUBE_URL = process.env.YOUTUBE_URL || 'https://youtube.com/@RollingStarCottages';
 
 const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || BUSINESS_EMAIL)
   .split(",")
@@ -1180,7 +1181,7 @@ app.post('/api/chat', async (req, res) => {
       return res.status(400).json({ error: 'Message is required' });
     }
     const reply = getChatResponse(message);
-    res.json({ reply, social: { whatsapp: WHATSAPP_NUMBER, instagram: INSTAGRAM_HANDLE, tiktok: TIKTOK_HANDLE } });
+    res.json({ reply, social: { whatsapp: WHATSAPP_NUMBER, instagram: INSTAGRAM_HANDLE, tiktok: TIKTOK_HANDLE, youtube: YOUTUBE_URL } });
   } catch (err) {
     console.error('Chat error:', err);
     res.status(500).json({ error: 'Failed to process message' });
@@ -1193,6 +1194,7 @@ app.get('/api/social', (req, res) => {
     whatsapp: WHATSAPP_NUMBER,
     instagram: INSTAGRAM_HANDLE,
     tiktok: TIKTOK_HANDLE,
+    youtube: YOUTUBE_URL,
   });
 });
 
@@ -1219,11 +1221,11 @@ app.get("/api/messages", (req, res) => {
 
 function escapeHtml(text) {
   const map = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;",
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
   };
   return String(text).replace(/[&<>"']/g, (m) => map[m]);
 }
