@@ -84,9 +84,10 @@ async function initDashboard() {
   }
 
   function getStatusLabel(status) {
-    if (status === "expired") return "⚠ Expired";
-    if (status === "confirmed") return "✓ Confirmed";
-    return status.charAt(0).toUpperCase() + status.slice(1);
+    if (status === "expired") return "Expired";
+    if (status === "confirmed") return "Confirmed";
+    if (status === "PENDING_PAYMENT") return "Pending Payment";
+    return status ? status.charAt(0).toUpperCase() + status.slice(1) : "Unknown";
   }
 
   function render(bookings) {
@@ -190,11 +191,14 @@ async function initDashboard() {
           "<div class=\"details-item\"><label>Booking ID:</label><p>#" + booking.id + "</p></div>" +
           "<div class=\"details-item\"><label>Guest Name:</label><p>" + escapeHtml(booking.guest_name) + "</p></div>" +
           "<div class=\"details-item\"><label>Email:</label><p>" + escapeHtml(booking.email) + "</p></div>" +
+          "<div class=\"details-item\"><label>Phone:</label><p>" + escapeHtml(booking.customer_phone || "—") + "</p></div>" +
           "<div class=\"details-item\"><label>Check-in:</label><p>" + formatDate(booking.check_in) + "</p></div>" +
           "<div class=\"details-item\"><label>Check-out:</label><p>" + formatDate(booking.check_out) + "</p></div>" +
           "<div class=\"details-item\"><label>Number of Guests:</label><p>" + Number(booking.guests) + "</p></div>" +
           "<div class=\"details-item\"><label>Room Type:</label><p><span class=\"room-badge\">" + roomDisplay + "</span></p></div>" +
           "<div class=\"details-item\"><label>Status:</label><p><span class=\"dashboard-status " + statusClass + "\">" + statusLabel + "</span></p></div>" +
+          "<div class=\"details-item\"><label>Deposit Paid:</label><p>UGX " + Number(booking.commitment_fee_paid || 0).toLocaleString() + "</p></div>" +
+          "<div class=\"details-item\"><label>Balance Due:</label><p>UGX " + Number(booking.balance_remaining || 0).toLocaleString() + "</p></div>" +
         "</div>" +
         "<div class=\"details-actions\">" +
           "<button type=\"button\" class=\"primary-btn\" data-close=\"" + booking.id + "\">Close</button>" +
@@ -394,5 +398,18 @@ fetch('/api/social')
     });
   })
   .catch(() => {});
+
+const dashYearEl = document.getElementById("year");
+if (dashYearEl) dashYearEl.textContent = new Date().getFullYear();
+
+const dashNavToggle = document.getElementById("nav-toggle");
+const dashMainNav = document.getElementById("main-navigation");
+if (dashNavToggle && dashMainNav) {
+  dashNavToggle.addEventListener("click", function () {
+    const isOpen = dashMainNav.classList.toggle("open");
+    dashNavToggle.classList.toggle("open", isOpen);
+    dashNavToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+}
 
 initDashboard();

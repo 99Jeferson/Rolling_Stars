@@ -4,20 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Booking Dashboard — Rolling Star Cottages &amp; Lounge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 </head>
 <body class="dashboard-page">
   <header class="site-header">
-    <div class="logo">
-      <a href="index.html">Rolling Star Cottages &amp; Lounge</a>
-    </div>
-    <nav class="nav">
+    <a class="logo" href="index.html">Rolling Star Cottages <span>&amp; Lounge</span></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
+    <nav class="nav" id="main-navigation" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="index.html#booking">Book</a>
-      <a href="dashboard.html" class="nav-active">My Bookings</a>
-      <a href="index.html#contact">Contact</a>
-      <button class="nav-login-btn" id="btn-logout">Logout</button>
+      <a href="rooms.html">Rooms</a>
+      <a href="booking.html">Book</a>
+      <a href="dashboard.html" class="nav-active">Dashboard</a>
+      <a href="contact.html">Contact</a>
+      <button class="nav-login-btn" id="btn-logout" type="button">Logout</button>
     </nav>
   </header>
 

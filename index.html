@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Discover a comfortable, welcoming stay at Rolling Star Cottages & Lounge in Zombo District, Uganda." />
+  <meta name="description" content="Rolling Star Cottages & Lounge in Warr, Zombo District, Uganda — peaceful cottages, warm hospitality, local & continental dining, and instant online room booking." />
   <meta name="theme-color" content="#f7f4ed" />
-  <title>Rolling Star Cottages & Lounge — Book Your Stay</title>
+  <title>Rolling Star Cottages &amp; Lounge — Serene Stays in Zombo, Uganda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
@@ -17,13 +20,12 @@
       <span></span><span></span><span></span>
     </button>
     <nav class="nav" id="main-navigation" aria-label="Main navigation">
-      <a href="#hero">Home</a>
-      <a href="booking.html" class="nav-primary-link">Book</a>
-      <a href="#rooms">Rooms</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#videos">Videos</a>
-      <a href="#testimonials">Reviews</a>
+      <a href="index.html" class="nav-active">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="experiences.html">Lounge &amp; Dining</a>
+      <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
+      <a href="booking.html" class="nav-book-pill">Book Now</a>
       <a href="dashboard.html" class="nav-login-btn nav-dashboard-link" id="staff-portal-link" hidden>Staff Portal</a>
       <button class="nav-login-btn" id="open-login" type="button">Staff Login</button>
     </nav>
@@ -33,55 +35,134 @@
     <div class="hero-slider">
       <div class="hero-slide active" style="background-image: url('images_vids/IMG-20260404-WA0070.jpg');">
         <div class="hero-content">
-          <div class="hero-copy">
-            <p class="eyebrow">A warm welcome in Zombo</p>
-            <h1>Rolling Star Cottages</h1>
-            <p>Make yourself at home. Enjoy a comfortable stay and the genuine hospitality of Uganda.</p>
+          <p class="eyebrow">Warr, Zombo District &middot; Uganda</p>
+          <h1>Where Tranquility Meets Warm Hospitality</h1>
+          <p>Wake up to fresh highland air, thoughtfully appointed cottages, and genuine Ugandan warmth — whether you're travelling for rest, family time, or business.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-scroll-target="#booking">Check Availability</button>
+            <a class="secondary-btn secondary-btn--light" href="rooms.html">Explore Cottages</a>
           </div>
-          <button class="primary-btn" data-scroll-target="#booking">Book Now</button>
         </div>
       </div>
+
       <div class="hero-slide" style="background-image: url('images_vids/IMG-20260404-WA0074.jpg');">
         <div class="hero-content">
-          <div class="hero-copy">
-            <p class="eyebrow">Rest easy</p>
-            <h1>Comfort for every kind of stay</h1>
-            <p>A welcoming place to slow down, settle in, and feel at home.</p>
+          <p class="eyebrow">Thoughtful Comfort</p>
+          <h1>Private Cottages &amp; Executive Suites</h1>
+          <p>Pick your exact room online, lock in your stay with a simple UGX 50,000 mobile money deposit, and settle the rest comfortably at reception.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="booking.html">Reserve a Room</a>
+            <a class="secondary-btn secondary-btn--light" href="rooms.html">Compare Room Tiers</a>
           </div>
-          <button class="primary-btn" data-scroll-target="#rooms">View Rooms</button>
         </div>
       </div>
+
       <div class="hero-slide" style="background-image: url('images_vids/IMG-20260404-WA0076.jpg');">
         <div class="hero-content">
-          <div class="hero-copy">
-            <p class="eyebrow">Your time away</p>
-            <h1>Make room for slower days</h1>
-            <p>Come for a restful break and stay for the warm welcome.</p>
+          <p class="eyebrow">Dine &amp; Unwind</p>
+          <h1>Evenings at the Rolling Star Lounge</h1>
+          <p>Savour freshly prepared local and continental dishes, chilled drinks, and relaxed garden evenings made for great conversation.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="experiences.html">Discover Lounge &amp; Dining</a>
+            <a class="secondary-btn secondary-btn--light" href="contact.html">Plan a Visit</a>
           </div>
-          <button class="primary-btn" data-scroll-target="#gallery">View Gallery</button>
         </div>
       </div>
+
       <button class="hero-arrow hero-prev" type="button" aria-label="Show previous slide">&#10094;</button>
       <button class="hero-arrow hero-next" type="button" aria-label="Show next slide">&#10095;</button>
     </div>
   </section>
 
+  <div class="highlights-strip" aria-label="Why guests book directly with Rolling Star">
+    <div class="highlights-grid">
+      <div class="highlight-item">
+        <div class="highlight-icon" aria-hidden="true">&#9733;</div>
+        <div>
+          <strong>Pick Your Exact Room</strong>
+          <span>Live room-by-room availability before you confirm.</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon" aria-hidden="true">&#128241;</div>
+        <div>
+          <strong>UGX 50,000 Hold Deposit</strong>
+          <span>Secure instantly via MTN or Airtel Mobile Money; pay balance at check-in.</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon" aria-hidden="true">&#9749;</div>
+        <div>
+          <strong>Breakfast &amp; Wi-Fi Included</strong>
+          <span>Complimentary morning breakfast, high-speed Wi-Fi, and secure parking.</span>
+        </div>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon" aria-hidden="true">&#128338;</div>
+        <div>
+          <strong>24/7 Reception Care</strong>
+          <span>Check-in from 2:00 PM, check-out at 11:00 AM, flexible support anytime.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <section id="booking" class="booking">
     <div class="section-header">
-      <p class="eyebrow">Reservations</p>
-      <h2>Book Your Stay</h2>
-      <p>Choose your dates and room preferences.</p>
+      <p class="eyebrow">Instant Direct Reservations</p>
+      <h2>Book Your Stay in Minutes</h2>
+      <p>Choose your dates and cottage category below to view real-time availability and select your preferred room number.</p>
     </div>
     <form id="booking-form" class="booking-form">
-      <div class="form-group form-group-span-2"><label for="guest-name">Your name</label><input type="text" id="guest-name" name="guestName" required autocomplete="name" placeholder="Full name" /></div>
-      <div class="form-group form-group-span-2"><label for="guest-email">Email</label><input type="email" id="guest-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" /></div>
-      <div class="form-group"><label for="checkin">Check-in</label><input type="text" id="checkin" name="checkin" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
-      <div class="form-group"><label for="checkout">Check-out</label><input type="text" id="checkout" name="checkout" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
-      <div class="form-group"><label for="guests">Guests</label><input type="number" id="guests" name="guests" min="1" max="10" value="2" required inputmode="numeric" /></div>
-      <div class="form-group"><label for="room-type">Room Type</label><select id="room-type" name="roomType" required><option value="">Select type</option><option value="standard">Standard</option><option value="deluxe">Deluxe</option><option value="suite">Suite</option></select></div>
-      <div class="form-group"><label for="room-number">Room Number</label><select id="room-number" name="roomNumber" required><option value="">Select a room</option></select></div>
-      <div class="form-group"><label for="customer-phone">Phone Number</label><input type="tel" id="customer-phone" name="customerPhone" required autocomplete="tel" inputmode="tel" placeholder="2567XXXXXXXX" /></div>
-      <div class="form-group"><label for="payment-method">Mobile Money Provider</label><select id="payment-method" name="paymentMethod" required><option value="">Select provider</option><option value="mtn">MTN Mobile Money</option><option value="airtel">Airtel Money</option></select></div>
+      <div class="form-group form-group-span-2">
+        <label for="guest-name">Your Full Name</label>
+        <input type="text" id="guest-name" name="guestName" required autocomplete="name" placeholder="e.g. Grace Akello" />
+      </div>
+      <div class="form-group form-group-span-2">
+        <label for="guest-email">Email Address</label>
+        <input type="email" id="guest-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="checkin">Check-in</label>
+        <input type="text" id="checkin" name="checkin" class="datepicker" required placeholder="dd/mm/yyyy" />
+      </div>
+      <div class="form-group">
+        <label for="checkout">Check-out</label>
+        <input type="text" id="checkout" name="checkout" class="datepicker" required placeholder="dd/mm/yyyy" />
+      </div>
+      <div class="form-group">
+        <label for="guests">Guests</label>
+        <input type="number" id="guests" name="guests" min="1" max="10" value="2" required inputmode="numeric" />
+      </div>
+      <div class="form-group">
+        <label for="room-type">Room Tier</label>
+        <select id="room-type" name="roomType" required>
+          <option value="">Select tier</option>
+          <option value="standard">Standard (UGX 120,000/night)</option>
+          <option value="deluxe">Deluxe (UGX 180,000/night)</option>
+          <option value="suite">Suite (UGX 250,000/night)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="room-number">Room Number</label>
+        <select id="room-number" name="roomNumber" required disabled>
+          <option value="">Select room type first</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="customer-phone">Phone Number</label>
+        <input type="tel" id="customer-phone" name="customerPhone" required autocomplete="tel" inputmode="tel" placeholder="07XXXXXXXX or 2567XXXXXXXX" />
+      </div>
+      <div class="form-group form-group-span-2">
+        <label for="payment-method">Mobile Money Provider (UGX 50,000 Deposit)</label>
+        <select id="payment-method" name="paymentMethod" required>
+          <option value="">Select provider</option>
+          <option value="mtn">MTN Mobile Money</option>
+          <option value="airtel">Airtel Money</option>
+        </select>
+      </div>
+      <div id="stay-inline-summary" class="stay-inline-summary" hidden></div>
+      <div id="availability-display"></div>
       <button type="submit" class="primary-btn full-width">Confirm Booking</button>
       <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
     </form>
@@ -89,24 +170,25 @@
 
   <section id="rooms" class="rooms">
     <div class="section-header">
-      <h2>Our Rooms</h2>
-      <p>Use filters to find the perfect room for you.</p>
+      <p class="eyebrow">Cottages &amp; Suites</p>
+      <h2>Spaces Crafted for Rest</h2>
+      <p>Filter by tier, nightly budget, or group size — then reserve your favourite cottage directly.</p>
     </div>
 
     <div class="rooms-filters">
       <div class="form-group">
         <label for="filter-type">Room Type</label>
         <select id="filter-type">
-          <option value="all">All</option>
-          <option value="standard">Standard</option>
-          <option value="deluxe">Deluxe</option>
-          <option value="suite">Suite</option>
+          <option value="all">All Categories</option>
+          <option value="standard">Standard Cottages</option>
+          <option value="deluxe">Deluxe Rooms</option>
+          <option value="suite">Executive Suites</option>
         </select>
       </div>
       <div class="form-group">
         <label for="filter-price">Max Price (UGX/night)</label>
-        <input type="range" id="filter-price" min="250000" max="1500000" value="1500000" />
-        <span id="filter-price-value">UGX 1,500,000</span>
+        <input type="range" id="filter-price" min="100000" max="300000" step="10000" value="300000" />
+        <span id="filter-price-value">UGX 300,000</span>
       </div>
       <div class="form-group">
         <label for="filter-capacity">Min Guests</label>
@@ -115,88 +197,175 @@
     </div>
 
     <div id="rooms-list" class="rooms-list">
-      <!-- Rooms populated by JavaScript -->
+      <!-- Rooms populated by script.js -->
+    </div>
+
+    <div class="section-actions">
+      <a class="secondary-btn" href="rooms.html">View Full Room Details &amp; Amenities</a>
+    </div>
+  </section>
+
+  <section class="bg-alt">
+    <div class="section-header">
+      <p class="eyebrow">Beyond the Room</p>
+      <h2>The Lounge, Dining &amp; Local Atmosphere</h2>
+      <p>Rolling Star is more than a place to sleep — enjoy freshly cooked Ugandan &amp; continental meals, relaxed drinks at the lounge, and quiet green grounds.</p>
+    </div>
+    <div class="cards-grid">
+      <article class="feature-card">
+        <div class="media-placeholder media-placeholder--compact" style="border-radius:0;border-width:0 0 2px 0;">
+          <div class="media-placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+          </div>
+          <span class="media-placeholder-badge">Photo Placeholder</span>
+          <strong>Lounge &amp; Signature Drinks</strong>
+          <span>Replace with a warm evening photo of the bar &amp; lounge seating.</span>
+        </div>
+        <div class="feature-card-body">
+          <h3>Evening Lounge</h3>
+          <p>Unwind after a long journey with chilled beverages, freshly brewed Ugandan coffee, and welcoming music under warm lighting.</p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <div class="media-placeholder media-placeholder--compact" style="border-radius:0;border-width:0 0 2px 0;">
+          <div class="media-placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+          </div>
+          <span class="media-placeholder-badge">Photo Placeholder</span>
+          <strong>Fresh Kitchen &amp; Dining</strong>
+          <span>Replace with photos of breakfast spreads &amp; local Ugandan dishes.</span>
+        </div>
+        <div class="feature-card-body">
+          <h3>All-Day Dining</h3>
+          <p>Complimentary breakfast every morning plus hearty local specialities and grilled favourites prepared fresh to order.</p>
+        </div>
+      </article>
+
+      <article class="feature-card">
+        <div class="media-placeholder media-placeholder--compact" style="border-radius:0;border-width:0 0 2px 0;">
+          <div class="media-placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+          </div>
+          <span class="media-placeholder-badge">Photo Placeholder</span>
+          <strong>Garden Grounds &amp; Retreats</strong>
+          <span>Replace with outdoor patio, garden lawn, or celebration setup photos.</span>
+        </div>
+        <div class="feature-card-body">
+          <h3>Gatherings &amp; Serenity</h3>
+          <p>Peaceful outdoor spaces in Warr, Zombo District — suited for quiet getaways, team retreats, and intimate celebrations.</p>
+        </div>
+      </article>
+    </div>
+    <div class="section-actions">
+      <a class="primary-btn" href="experiences.html">Explore Dining &amp; Experiences</a>
     </div>
   </section>
 
   <section id="gallery" class="gallery">
     <div class="section-header">
-      <h2>Photo Gallery</h2>
-      <p>Click an image to view it larger.</p>
+      <p class="eyebrow">Gallery</p>
+      <h2>A Glimpse Around Rolling Star</h2>
+      <p>Click any photo to inspect it full screen. Additional slots are ready for your upcoming photography.</p>
     </div>
     <div class="gallery-grid">
-      <img src="images_vids/IMG-20260407-WA0059.jpg" alt="Rolling Star Cottages" class="gallery-item" loading="lazy" decoding="async" />
-      <img src="images_vids/IMG-20260407-WA0060.jpg" alt="Lounge Area" class="gallery-item" loading="lazy" decoding="async" />
-      <img src="images_vids/IMG-20260407-WA0061.jpg" alt="Property View" class="gallery-item" loading="lazy" decoding="async" />
-      <img src="images_vids/IMG-20260407-WA0062.jpg" alt="Facilities" class="gallery-item" loading="lazy" decoding="async" />
+      <img src="images_vids/IMG-20260407-WA0059.jpg" alt="Rolling Star cottage exterior" class="gallery-item" loading="lazy" decoding="async" />
+      <img src="images_vids/IMG-20260407-WA0060.jpg" alt="Relaxing lounge area" class="gallery-item" loading="lazy" decoding="async" />
+      <img src="images_vids/IMG-20260407-WA0061.jpg" alt="Property pathway and gardens" class="gallery-item" loading="lazy" decoding="async" />
+      <img src="images_vids/IMG-20260407-WA0062.jpg" alt="Available facilities and seating" class="gallery-item" loading="lazy" decoding="async" />
+      <div class="media-placeholder media-placeholder--compact" style="height:clamp(190px,22vw,260px);min-height:unset;">
+        <span class="media-placeholder-badge">Photo Slot 5</span>
+        <strong>Suite Interior Shot</strong>
+        <span>Add high-res bedroom &amp; bathroom photo here.</span>
+      </div>
+      <div class="media-placeholder media-placeholder--compact" style="height:clamp(190px,22vw,260px);min-height:unset;">
+        <span class="media-placeholder-badge">Photo Slot 6</span>
+        <strong>Evening Sunset &amp; Patio</strong>
+        <span>Add dusk courtyard or dining photo here.</span>
+      </div>
     </div>
   </section>
 
   <section id="videos" class="videos">
     <div class="section-header">
-      <h2>Virtual Tour & Videos</h2>
-      <p>Get a closer look at Rolling Star Cottages &amp; Lounge.</p>
+      <p class="eyebrow">Video Tours</p>
+      <h2>Walk Through the Property</h2>
+      <p>See our cottages, gardens, and warm atmosphere in motion.</p>
     </div>
     <div class="videos-grid">
       <div class="video-item">
         <video controls poster="images_vids/IMG-20260409-WA0014.jpg" class="video-player">
-          <source src="images_vids/VID-20260407-WA0063.mp4" type="video/mp4">
+          <source src="images_vids/VID-20260407-WA0063.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
-        <h3>Property Tour</h3>
-        <p>Experience our beautiful cottages and facilities in this exclusive guided tour.</p>
+        <h3>Property Guided Tour</h3>
+        <p>Take a look around our cottages, walkways, and hospitality spaces in Zombo.</p>
       </div>
       <div class="video-item">
         <div class="video-embed-wrapper">
-          <iframe class="video-player" src="https://www.youtube.com/embed/o9_6iznYdmU" title="Rolling Star Showcase" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe class="video-player" src="https://www.youtube.com/embed/o9_6iznYdmU" title="Rolling Star Showcase" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
         <h3>Rolling Star Moments</h3>
-        <p>Watch a special showcase of unforgettable moments at Rolling Star. More videos are coming soon.</p>
+        <p>Highlights of stays, hospitality, and memorable days at Rolling Star Cottages &amp; Lounge.</p>
+      </div>
+      <div class="video-item">
+        <div class="media-placeholder media-placeholder--video" style="border-radius:0;border-width:0 0 2px 0;">
+          <div class="media-placeholder-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="media-placeholder-badge">Video Placeholder</span>
+          <strong>Rooms &amp; Lounge Walkthrough</strong>
+          <span>Drop your upcoming 16:9 MP4 or YouTube walkthrough here.</span>
+        </div>
+        <h3>Upcoming Cottage Walkthrough</h3>
+        <p>Soon featuring full interior tours of our Standard, Deluxe, and Executive Suite cottages.</p>
       </div>
     </div>
   </section>
 
   <section id="testimonials" class="testimonials">
     <div class="section-header">
-      <h2>Guest Testimonials</h2>
-      <p>What our guests say about their stay.</p>
+      <p class="eyebrow">Guest Voices</p>
+      <h2>What Guests Love Most</h2>
+      <p>Real warmth, peaceful nights, and service that feels like home.</p>
     </div>
     <div class="testimonials-slider">
-      <button class="testi-arrow testi-prev">&#10094;</button>
+      <button class="testi-arrow testi-prev" type="button" aria-label="Previous testimonial">&#10094;</button>
       <div class="testi-track">
         <article class="testi-slide active">
-          <p class="testi-text">"The staff were incredibly attentive and the views from our suite were breathtaking. We'll definitely be back!"</p>
-          <p class="testi-author">— Emma & Daniel, Anniversary Trip</p>
-          <p class="testi-rating">★★★★★</p>
+          <p class="testi-text">The staff were genuinely attentive and our executive suite was spotless and peaceful. We'll definitely return on our next trip.</p>
+          <p class="testi-author">&mdash; Emma &amp; Daniel, Anniversary Stay</p>
+          <p class="testi-rating" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
         </article>
         <article class="testi-slide">
-          <p class="testi-text">"Best hotel pool I've ever seen. The cocktails by the water and sunset skyline were unreal."</p>
-          <p class="testi-author">— Marcus, Weekend Getaway</p>
-          <p class="testi-rating">★★★★★</p>
+          <p class="testi-text">Such a welcoming lounge and calm garden atmosphere in Warr. Easy mobile money booking made arriving late completely stress-free.</p>
+          <p class="testi-author">&mdash; Marcus, Weekend Getaway</p>
+          <p class="testi-rating" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
         </article>
         <article class="testi-slide">
-          <p class="testi-text">"Super comfy beds, quiet rooms, and a five-star breakfast every morning. Perfect for business travel."</p>
-          <p class="testi-author">— Aisha, Business Traveler</p>
-          <p class="testi-rating">★★★★☆</p>
+          <p class="testi-text">Comfortable beds, reliable Wi-Fi, quiet rooms, and a hearty breakfast every morning. My go-to place when working in Zombo.</p>
+          <p class="testi-author">&mdash; Aisha, Business Traveller</p>
+          <p class="testi-rating" aria-label="4.5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</p>
         </article>
       </div>
-      <button class="testi-arrow testi-next">&#10095;</button>
+      <button class="testi-arrow testi-next" type="button" aria-label="Next testimonial">&#10095;</button>
       <div class="testi-dots">
-        <button class="testi-dot active" data-index="0"></button>
-        <button class="testi-dot" data-index="1"></button>
-        <button class="testi-dot" data-index="2"></button>
+        <button class="testi-dot active" type="button" data-index="0" aria-label="Show review 1"></button>
+        <button class="testi-dot" type="button" data-index="1" aria-label="Show review 2"></button>
+        <button class="testi-dot" type="button" data-index="2" aria-label="Show review 3"></button>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact contact-preview">
     <div class="section-header">
-      <p class="eyebrow">Visit or contact us</p>
-      <h2>Need help planning your stay?</h2>
-      <p>Use our dedicated contact page for phone details, directions, and a quick message form.</p>
+      <p class="eyebrow">Plan Your Arrival</p>
+      <h2>Questions, Group Stays, or Directions?</h2>
+      <p>Our reception desk is happy to help with group bookings, airport or town transfers, and special requests.</p>
     </div>
     <div class="booking-preview-actions">
-      <a class="primary-btn" href="contact.html">Contact &amp; Directions</a>
+      <a class="primary-btn" href="booking.html">Reserve Your Cottage</a>
+      <a class="secondary-btn" href="contact.html">Contact &amp; Directions</a>
     </div>
   </section>
 
@@ -204,17 +373,24 @@
     <div class="footer-content">
       <div class="footer-brand">
         <strong>Rolling Star Cottages &amp; Lounge</strong>
-        <p>Comfort, hospitality, and unforgettable stays.</p>
+        <p>Warr, Zombo District, Uganda &middot; Warm hospitality and restful stays.</p>
       </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="rooms.html">Rooms</a>
+        <a href="experiences.html">Lounge &amp; Dining</a>
+        <a href="about.html">About &amp; FAQ</a>
+        <a href="booking.html">Book Now</a>
+        <a href="contact.html">Contact</a>
+      </nav>
       <div class="footer-social" aria-label="Follow Rolling Star Cottages and Lounge">
         <a id="footer-whatsapp" class="social-link social-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.49.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.14.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35ZM12.03 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.23-.36a9.38 9.38 0 1 1 7.98 4.41Zm8-17.22A11.25 11.25 0 0 0 12.05 1C5.81 1 0.74 6.07.74 13.32c0 2.17.57 4.29 1.64 6.16L.72 24l4.67-1.22a11.3 11.3 0 0 0 6.62 2.12h.01c6.23 0 11.29-5.07 11.29-11.31A11.24 11.24 0 0 0 20.03 4.28Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.49.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.14.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35ZM12.03 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.23-.36a9.38 9.38 0 1 1 7.98 4.41Z"/></svg>
         </a>
         <a id="footer-instagram" class="social-link social-instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm8.9 1.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
         </a>
         <a id="footer-tiktok" class="social-link social-tiktok" href="#" target="_blank" rel="noopener noreferrer" aria-label="Follow us on TikTok">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03A7.4 7.4 0 0 1 1.64 17.3c-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03A7.4 7.4 0 0 1 1.64 17.3c-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36Z"/></svg>
         </a>
         <a id="footer-youtube" class="social-link social-youtube" href="#" target="_blank" rel="noopener noreferrer" aria-label="Watch us on YouTube">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3 3 0 0 0-2.11-2.12C19.5 3.5 12 3.5 12 3.5S4.5 3.5 2.61 4.07A3 3 0 0 0 .5 6.19 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.81 3 3 0 0 0 2.11 2.12C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.57a3 3 0 0 0 2.11-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
@@ -226,7 +402,7 @@
 
   <div id="lightbox" class="lightbox">
     <div class="lightbox-content">
-      <button class="lightbox-close">&times;</button>
+      <button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button>
       <img id="lightbox-image" src="" alt="Large view" />
     </div>
   </div>
@@ -248,215 +424,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Initialize flatpickr on date inputs
-      const dateInputs = document.querySelectorAll('.datepicker');
-      if (dateInputs.length) {
-        flatpickr('.datepicker', {
-          dateFormat: 'd/m/Y',
-          minDate: 'today',
-          allowInput: true,
-          disableMobile: false,
-        });
-      }
-    });
-  </script>
-
-  <!-- Chatbot Widget -->
-  <style>
-    .chat-bubble {
-      position: fixed; bottom: 24px; right: 24px; width: 56px; height: 56px;
-      border-radius: 50%; background: #2563eb; color: #fff; border: none;
-      cursor: pointer; box-shadow: 0 4px 20px rgba(37,99,235,0.4);
-      font-size: 24px; display: flex; align-items: center; justify-content: center;
-      z-index: 9999; transition: transform .2s, box-shadow .2s;
-    }
-    .chat-bubble:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,99,235,0.5); }
-    .chat-bubble.active { display: none; }
-    .chat-widget {
-      position: fixed; bottom: 24px; right: 24px; width: 360px; max-width: calc(100vw - 32px);
-      height: 520px; max-height: calc(100vh - 100px); background: #0f1219;
-      border: 1px solid rgba(255,255,255,0.08); border-radius: 16px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.6); display: none; flex-direction: column;
-      z-index: 9999; overflow: hidden;
-    }
-    .chat-widget.open { display: flex; }
-    .chat-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px; background: #1a1f2e; border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .chat-header h3 { font-size: 15px; color: #e2e8f0; margin: 0; }
-    .chat-close { background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer; padding: 0 4px; }
-    .chat-close:hover { color: #fff; }
-    .chat-messages {
-      flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column;
-      gap: 8px; scroll-behavior: smooth;
-    }
-    .chat-messages::-webkit-scrollbar { width: 4px; }
-    .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
-    .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
-    .msg.bot { align-self: flex-start; background: #1e293b; color: #e2e8f0; border-bottom-left-radius: 4px; }
-    .msg.user { align-self: flex-end; background: #2563eb; color: #fff; border-bottom-right-radius: 4px; }
-    .msg.typing { align-self: flex-start; background: #1e293b; color: #94a3b8; font-style: italic; }
-    .chat-input-area {
-      display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.06);
-      background: #0f1219;
-    }
-    .chat-input-area input {
-      flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
-      background: #1a1f2e; color: #e2e8f0; font-size: 13px; outline: none;
-    }
-    .chat-input-area input:focus { border-color: #2563eb; }
-    .chat-input-area input::placeholder { color: #64748b; }
-    .chat-send-btn {
-      padding: 10px 16px; border-radius: 8px; background: #2563eb; color: #fff;
-      border: none; font-size: 13px; cursor: pointer; font-weight: 600;
-    }
-    .chat-send-btn:hover { background: #1d4ed8; }
-    .chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .chat-footer {
-      display: flex; align-items: center; justify-content: center; gap: 16px;
-      padding: 8px 12px; border-top: 1px solid rgba(255,255,255,0.04); background: #0a0c12;
-    }
-    .chat-footer a { color: #94a3b8; text-decoration: none; font-size: 12px; transition: color .2s; display: flex; align-items: center; gap: 4px; }
-    .chat-footer a:hover { color: #e2e8f0; }
-    .chat-footer svg { width: 18px; height: 18px; }
-    @media (max-width: 480px) {
-      .chat-widget { right: 8px; bottom: 8px; width: calc(100vw - 16px); height: calc(100vh - 100px); border-radius: 12px; }
-      .chat-bubble { right: 16px; bottom: 16px; }
-    }
-  </style>
-
-  <div class="chat-bubble" id="chatBubble" onclick="openChat()">💬</div>
-
-  <div class="chat-widget" id="chatWidget">
-    <div class="chat-header">
-      <h3>🤖 Rolling Star Assistant</h3>
-      <button class="chat-close" onclick="closeChat()">✕</button>
-    </div>
-    <div class="chat-messages" id="chatMessages"></div>
-    <div class="chat-input-area">
-      <input type="text" id="chatInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}">
-      <button class="chat-send-btn" id="chatSendBtn" onclick="sendMessage()">Send</button>
-    </div>
-    <div class="chat-footer" id="chatFooter">
-      <a id="whatsappLink" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        WhatsApp
-      </a>
-      <a id="instagramLink" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        Instagram
-      </a>
-      <a id="tiktokLink" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-        TikTok
-      </a>
-      <a id="youtubeLink" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3 3 0 0 0-2.11-2.12C19.5 3.5 12 3.5 12 3.5S4.5 3.5 2.61 4.07A3 3 0 0 0 .5 6.19 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.81 3 3 0 0 0 2.11 2.12C4.5 20.5 12 20.5 12 20.5s7.5 0 9.39-.57a3 3 0 0 0 2.11-2.12A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
-        YouTube
-      </a>
-    </div>
-  </div>
-
-  <script>
-    let chatOpen = false;
-    let socialData = null;
-
-    // Fetch social handles on load
-    fetch('/api/social').then(r => r.json()).then(d => {
-      socialData = d;
-      document.getElementById('whatsappLink').href = 'https://wa.me/' + d.whatsapp;
-      document.getElementById('instagramLink').href = 'https://instagram.com/' + d.instagram;
-      document.getElementById('tiktokLink').href = 'https://tiktok.com/@' + d.tiktok;
-    }).catch(() => {});
-
-    function openChat() {
-      chatOpen = true;
-      document.getElementById('chatBubble').classList.add('active');
-      document.getElementById('chatWidget').classList.add('open');
-      const msgs = document.getElementById('chatMessages');
-      if (!msgs.children.length) {
-        addMessage('bot', '👋 Hello! Welcome to Rolling Star Hotel. How can I help you today? You can ask me about rooms, pricing, booking, check-in times, or anything else. If you need live help, just tap the WhatsApp link below!');
-      }
-    }
-
-    function closeChat() {
-      chatOpen = false;
-      document.getElementById('chatBubble').classList.remove('active');
-      document.getElementById('chatWidget').classList.remove('open');
-    }
-
-    function addMessage(role, text) {
-      const msgs = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'msg ' + role;
-      div.textContent = text;
-      msgs.appendChild(div);
-      msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    function addTypingIndicator() {
-      const msgs = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'msg typing';
-      div.id = 'typingIndicator';
-      div.textContent = 'Typing...';
-      msgs.appendChild(div);
-      msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    function removeTypingIndicator() {
-      const el = document.getElementById('typingIndicator');
-      if (el) el.remove();
-    }
-
-    async function sendMessage() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      addMessage('user', text);
-
-      const btn = document.getElementById('chatSendBtn');
-      btn.disabled = true;
-      addTypingIndicator();
-
-      try {
-        const res = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
-        });
-        const data = await res.json();
-        removeTypingIndicator();
-        if (data.reply) addMessage('bot', data.reply);
-
-        // Add a WhatsApp suggestion link after bot response
-        if (data.social) {
-          const msgs = document.getElementById('chatMessages');
-          const waDiv = document.createElement('div');
-          waDiv.style.cssText = 'align-self:flex-start;margin-top:4px;';
-          const waLink = document.createElement('a');
-          waLink.href = 'https://wa.me/' + data.social.whatsapp + '?text=I%20have%20a%20question%20about%20my%20booking';
-          waLink.target = '_blank';
-          waLink.rel = 'noopener';
-          waLink.style.cssText = 'display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:#25D366;color:#fff;text-decoration:none;font-size:12px;font-weight:600;';
-          waLink.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Continue on WhatsApp';
-          waDiv.appendChild(waLink);
-          msgs.appendChild(waDiv);
-          msgs.scrollTop = msgs.scrollHeight;
-        }
-      } catch (err) {
-        removeTypingIndicator();
-        addMessage('bot', 'Sorry, I had trouble connecting. Please try again or use the WhatsApp link below to speak with our team directly.');
-      }
-      btn.disabled = false;
-      input.focus();
-    }
-  </script>
-
   <script src="script.js"></script>
 </body>
 </html>

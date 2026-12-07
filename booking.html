@@ -3,47 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Book your cottage or suite at Rolling Star Cottages & Lounge." />
-  <title>Book a Stay — Rolling Star Cottages & Lounge</title>
+  <meta name="description" content="Reserve your cottage or executive suite at Rolling Star Cottages & Lounge in Warr, Zombo District, Uganda." />
+  <title>Book a Stay — Rolling Star Cottages &amp; Lounge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
 </head>
 <body class="booking-page">
   <header class="site-header">
-    <a class="logo" href="index.html">Rolling Star Cottages &amp; Lounge</a>
+    <a class="logo" href="index.html">Rolling Star Cottages <span>&amp; Lounge</span></a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span></span><span></span><span></span></button>
     <nav class="nav" id="main-navigation" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="booking.html" class="nav-active">Book</a>
-      <a href="#booking-gallery">Gallery</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="experiences.html">Lounge &amp; Dining</a>
+      <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
+      <a href="booking.html" class="nav-book-pill nav-active">Book Now</a>
       <a href="dashboard.html" class="nav-login-btn nav-dashboard-link" id="staff-portal-link" hidden>Staff Portal</a>
     </nav>
   </header>
 
   <main>
-    <section id="booking" class="booking booking-page-section">
-      <div class="section-header">
-        <h2>Book Your Stay</h2>
-        <p>Complete the details below. Fields marked as required help us secure the right room.</p>
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <p class="eyebrow">Direct Online Reservations</p>
+        <h1>Reserve Your Cottage</h1>
+        <p>Select your dates, pick your exact room number from live availability, and secure your stay with a UGX 50,000 mobile money deposit.</p>
       </div>
-      <form id="booking-form" class="booking-form">
-        <div class="form-group form-group-span-2"><label for="guest-name">Your name</label><input type="text" id="guest-name" name="guestName" required autocomplete="name" placeholder="Full name" /></div>
-        <div class="form-group form-group-span-2"><label for="guest-email">Email</label><input type="email" id="guest-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" /></div>
-        <div class="form-group"><label for="checkin">Check-in</label><input type="text" id="checkin" name="checkin" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
-        <div class="form-group"><label for="checkout">Check-out</label><input type="text" id="checkout" name="checkout" class="datepicker" required placeholder="dd/mm/yyyy" /></div>
-        <div class="form-group"><label for="guests">Guests</label><input type="number" id="guests" name="guests" min="1" max="10" value="2" required inputmode="numeric" /></div>
-        <div class="form-group"><label for="room-type">Room Type</label><select id="room-type" name="roomType" required><option value="">Select type</option><option value="standard">Standard</option><option value="deluxe">Deluxe</option><option value="suite">Suite</option></select></div>
-        <div class="form-group"><label for="room-number">Room Number</label><select id="room-number" name="roomNumber" required><option value="">Select a room</option></select></div>
-        <div class="form-group"><label for="customer-phone">Phone Number</label><input type="tel" id="customer-phone" name="customerPhone" required autocomplete="tel" inputmode="tel" placeholder="2567XXXXXXXX" /></div>
-        <div class="form-group"><label for="payment-method">Mobile Money Provider</label><select id="payment-method" name="paymentMethod" required><option value="">Select provider</option><option value="mtn">MTN Mobile Money</option><option value="airtel">Airtel Money</option></select></div>
-        <button type="submit" class="primary-btn full-width">Confirm Booking</button>
-        <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
-      </form>
     </section>
 
-    <section id="booking-gallery" class="gallery booking-gallery">
-      <div class="section-header"><h2>See the cottages</h2><p>Explore the atmosphere before choosing your stay.</p></div>
+    <section id="booking" class="booking booking-page-section">
+      <div class="booking-layout">
+        <div>
+          <form id="booking-form" class="booking-form">
+            <div class="form-group form-group-span-2">
+              <label for="guest-name">Your Full Name</label>
+              <input type="text" id="guest-name" name="guestName" required autocomplete="name" placeholder="e.g. Grace Akello" />
+            </div>
+            <div class="form-group form-group-span-2">
+              <label for="guest-email">Email Address</label>
+              <input type="email" id="guest-email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="checkin">Check-in</label>
+              <input type="text" id="checkin" name="checkin" class="datepicker" required placeholder="dd/mm/yyyy" />
+            </div>
+            <div class="form-group">
+              <label for="checkout">Check-out</label>
+              <input type="text" id="checkout" name="checkout" class="datepicker" required placeholder="dd/mm/yyyy" />
+            </div>
+            <div class="form-group">
+              <label for="guests">Guests</label>
+              <input type="number" id="guests" name="guests" min="1" max="10" value="2" required inputmode="numeric" />
+            </div>
+            <div class="form-group">
+              <label for="room-type">Room Tier</label>
+              <select id="room-type" name="roomType" required>
+                <option value="">Select tier</option>
+                <option value="standard">Standard (UGX 120,000)</option>
+                <option value="deluxe">Deluxe (UGX 180,000)</option>
+                <option value="suite">Suite (UGX 250,000)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="room-number">Room Number</label>
+              <select id="room-number" name="roomNumber" required disabled>
+                <option value="">Select room type first</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="customer-phone">Phone Number</label>
+              <input type="tel" id="customer-phone" name="customerPhone" required autocomplete="tel" inputmode="tel" placeholder="07XXXXXXXX or 2567XXXXXXXX" />
+            </div>
+            <div class="form-group form-group-span-2">
+              <label for="payment-method">Mobile Money Provider</label>
+              <select id="payment-method" name="paymentMethod" required>
+                <option value="">Select provider</option>
+                <option value="mtn">MTN Mobile Money</option>
+                <option value="airtel">Airtel Money</option>
+              </select>
+            </div>
+            <div id="availability-display"></div>
+            <button type="submit" class="primary-btn full-width">Confirm Booking</button>
+            <p id="booking-message" class="booking-message" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <aside class="booking-sidebar" aria-label="Stay summary and policies">
+          <div class="info-card" id="sidebar-summary">
+            <h3>Stay Summary</h3>
+            <div class="summary-rows">
+              <div class="summary-row"><span>Room Selection</span><strong id="summary-room">Not selected yet</strong></div>
+              <div class="summary-row"><span>Dates</span><strong id="summary-dates">Select dates</strong></div>
+              <div class="summary-row"><span>Duration</span><strong id="summary-nights">&mdash;</strong></div>
+              <div class="summary-row"><span>Guests</span><strong id="summary-guests">2 guests</strong></div>
+              <div class="summary-row summary-row--total"><span>Total Stay</span><strong id="summary-total">&mdash;</strong></div>
+              <div class="summary-row"><span>Commitment Fee Now</span><strong>UGX 50,000</strong></div>
+              <div class="summary-row"><span>Balance Due at Check-In</span><strong id="summary-balance">&mdash;</strong></div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>Included With Every Stay</h3>
+            <ul class="checklist">
+              <li>Complimentary daily breakfast for registered guests</li>
+              <li>Free high-speed Wi-Fi and secure on-site parking</li>
+              <li>15-minute instant room hold while you complete deposit</li>
+              <li>Pay remaining balance at reception upon check-in</li>
+              <li>Check-in from 2:00 PM &middot; Check-out until 11:00 AM</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="booking-gallery" class="gallery">
+      <div class="section-header">
+        <p class="eyebrow">Preview Your Surroundings</p>
+        <h2>See the Cottages &amp; Grounds</h2>
+        <p>Explore the property before choosing your room number.</p>
+      </div>
       <div class="gallery-grid">
         <img src="images_vids/IMG-20260407-WA0059.jpg" alt="Rolling Star cottage exterior" class="gallery-item" loading="lazy" decoding="async" />
         <img src="images_vids/IMG-20260407-WA0060.jpg" alt="Relaxing lounge area" class="gallery-item" loading="lazy" decoding="async" />
@@ -55,7 +138,17 @@
 
   <footer class="site-footer">
     <div class="footer-content">
-      <div class="footer-brand"><strong>Rolling Star Cottages &amp; Lounge</strong><p>Comfort, hospitality, and unforgettable stays.</p></div>
+      <div class="footer-brand">
+        <strong>Rolling Star Cottages &amp; Lounge</strong>
+        <p>Warr, Zombo District, Uganda &middot; Comfort, hospitality, and unforgettable stays.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="rooms.html">Rooms</a>
+        <a href="experiences.html">Lounge &amp; Dining</a>
+        <a href="about.html">About &amp; FAQ</a>
+        <a href="booking.html">Book Now</a>
+        <a href="contact.html">Contact</a>
+      </nav>
       <div class="footer-social" aria-label="Follow Rolling Star Cottages and Lounge">
         <a id="footer-whatsapp" class="social-link social-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.49.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.14.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35ZM12.03 21.5h-.01a9.4 9.4 0 0 1-4.79-1.31l-.34-.2-3.56.93.95-3.47-.23-.36a9.38 9.38 0 1 1 7.98 4.41Z"/></svg></a>
         <a id="footer-instagram" class="social-link social-instagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6Zm8.9 1.5a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg></a>
@@ -69,11 +162,6 @@
   <div id="lightbox" class="lightbox"><div class="lightbox-content"><button class="lightbox-close" type="button" aria-label="Close gallery">&times;</button><img id="lightbox-image" src="" alt="Large gallery view" /></div></div>
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.flatpickr) flatpickr('.datepicker', { dateFormat: 'd/m/Y', minDate: 'today', allowInput: true, disableMobile: false });
-    });
-  </script>
   <script src="script.js"></script>
 </body>
 </html>
