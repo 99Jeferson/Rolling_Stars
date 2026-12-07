@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Parallax Hotel — luxury stays with city views, pool, and exceptional service. Book your stay online." />
-  <meta name="theme-color" content="#050609" />
+  <meta name="description" content="Discover a comfortable, welcoming stay at Rolling Star Cottages & Lounge in Zombo District, Uganda." />
+  <meta name="theme-color" content="#f7f4ed" />
   <title>Rolling Star Cottages & Lounge — Book Your Stay</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css" />
 </head>
 <body>
   <header class="site-header">
-    <div class="logo">Rolling Star Cottages &amp; Lounge</div>
+    <a class="logo" href="index.html">Rolling Star Cottages <span>&amp; Lounge</span></a>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
       <span></span><span></span><span></span>
     </button>
@@ -34,27 +33,36 @@
     <div class="hero-slider">
       <div class="hero-slide active" style="background-image: url('images_vids/IMG-20260404-WA0070.jpg');">
         <div class="hero-content">
-          <h1>Rolling Star Cottages</h1>
-          <p>Experience authentic comfort and hospitality.</p>
+          <div class="hero-copy">
+            <p class="eyebrow">A warm welcome in Zombo</p>
+            <h1>Rolling Star Cottages</h1>
+            <p>Make yourself at home. Enjoy a comfortable stay and the genuine hospitality of Uganda.</p>
+          </div>
           <button class="primary-btn" data-scroll-target="#booking">Book Now</button>
         </div>
       </div>
       <div class="hero-slide" style="background-image: url('images_vids/IMG-20260404-WA0074.jpg');">
         <div class="hero-content">
-          <h1>Premium Accommodation</h1>
-          <p>World-class service in a homely setting.</p>
+          <div class="hero-copy">
+            <p class="eyebrow">Rest easy</p>
+            <h1>Comfort for every kind of stay</h1>
+            <p>A welcoming place to slow down, settle in, and feel at home.</p>
+          </div>
           <button class="primary-btn" data-scroll-target="#rooms">View Rooms</button>
         </div>
       </div>
       <div class="hero-slide" style="background-image: url('images_vids/IMG-20260404-WA0076.jpg');">
         <div class="hero-content">
-          <h1>The Perfect Escape</h1>
-          <p>Discover peace and relaxation with us.</p>
+          <div class="hero-copy">
+            <p class="eyebrow">Your time away</p>
+            <h1>Make room for slower days</h1>
+            <p>Come for a restful break and stay for the warm welcome.</p>
+          </div>
           <button class="primary-btn" data-scroll-target="#gallery">View Gallery</button>
         </div>
       </div>
-      <button class="hero-arrow hero-prev">&#10094;</button>
-      <button class="hero-arrow hero-next">&#10095;</button>
+      <button class="hero-arrow hero-prev" type="button" aria-label="Show previous slide">&#10094;</button>
+      <button class="hero-arrow hero-next" type="button" aria-label="Show next slide">&#10095;</button>
     </div>
   </section>
 
