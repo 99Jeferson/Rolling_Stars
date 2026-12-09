@@ -95,7 +95,8 @@ Run `npm start` and expose the app on the port provided by the host (often `proc
 
 - **Headers:** For static-only deploys, `netlify.toml` / `vercel.json` set security headers. When you deploy the Node app, set similar headers in Express (e.g. `helmet`) or at the reverse proxy.
 - **Input:** User input is escaped in the front end; the API validates and trims body fields.
-- **Secrets:** Keep `.env` and `bookings.db` out of version control (see `.gitignore`).
+- **Secrets:** Keep `.env` and `bookings.db` out of version control (see `.gitignore`). Copy `.env.example` to `.env` for local development and put database passwords, SMTP passwords, and provider API keys only in `.env`. Never commit or share the populated `.env` file.
+- **Deployment:** Configure the same secrets as environment variables in your hosting provider rather than uploading `.env`.
 
 ---
 

@@ -49,21 +49,9 @@ Then restart your terminal/PowerShell.
 
 **Option C: Create a `.env` file (recommended for development):**
 
-1. In your project folder, create a file named `.env`:
-```
-BUSINESS_EMAIL=rollingstars33@gmail.com
-EMAIL_PASSWORD=your-16-char-app-password-here
-```
-
-2. Then install dotenv:
-```bash
-npm install dotenv
-```
-
-3. Add this to the top of `server.js` (after other requires):
-```javascript
-require('dotenv').config();
-```
+1. Copy `.env.example` to `.env` in the project root.
+2. Set `EMAIL_USER` to your SMTP account and `EMAIL_PASSWORD` to your provider password or app password. Keep the populated `.env` private; it is ignored by Git.
+3. The application already loads `.env` through `dotenv` in `server.js`. No extra package install or code change is needed.
 
 ### **Step 3: Verify Email Configuration**
 
