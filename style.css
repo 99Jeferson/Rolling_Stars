@@ -44,6 +44,8 @@
   --shadow-md: 0 18px 42px rgba(27, 39, 32, 0.12);
   --shadow-lg: 0 26px 60px rgba(20, 30, 24, 0.18);
   --shadow-accent: 0 12px 28px rgba(167, 94, 56, 0.24);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --media-edge: linear-gradient(135deg, rgba(209, 138, 88, 0.8), rgba(31, 51, 41, 0.42) 52%, rgba(167, 94, 56, 0.72));
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -191,6 +193,7 @@ textarea {
   font-size: 0.82rem;
   letter-spacing: 0.03em;
   box-shadow: 0 6px 16px rgba(167, 94, 56, 0.22);
+  transition: transform 0.3s var(--ease-smooth), background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .nav-book-pill::after {
@@ -274,7 +277,7 @@ textarea {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), background 0.3s ease, border-color 0.3s ease;
 }
 
 .primary-btn {
@@ -324,6 +327,11 @@ textarea {
   background: rgba(255, 255, 255, 0.18);
   border-color: #fff;
   color: #fff;
+}
+
+.primary-btn:active:not(:disabled),
+.secondary-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
 }
 
 .primary-btn.full-width,
@@ -517,6 +525,7 @@ section {
 .page-hero-content {
   width: min(var(--content-width), 100%);
   margin-inline: auto;
+  animation: rise-in 0.8s var(--ease-smooth) both;
 }
 
 .page-hero .eyebrow {
@@ -1145,11 +1154,18 @@ section {
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(1.25rem, 3vw, 2.5rem);
   padding: clamp(1.25rem, 3vw, 2rem);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  background: linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box, var(--media-edge) border-box;
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-soft);
   align-items: center;
+  transition: transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth), border-color 0.35s ease;
+}
+
+.tier-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(167, 94, 56, 0.24);
+  box-shadow: var(--shadow-md);
 }
 
 .tier-card--reverse .tier-media {
@@ -1166,7 +1182,11 @@ section {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+  border: 2px solid transparent;
   border-radius: var(--radius-md);
+  background: linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box, var(--media-edge) border-box;
+  outline: 1px solid rgba(31, 51, 41, 0.34);
+  outline-offset: -6px;
 }
 
 .tier-content h3 {
@@ -1309,19 +1329,29 @@ section {
 }
 
 .feature-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  background: linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box, var(--media-edge) border-box;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth), border-color 0.35s ease;
 }
 
 .feature-card:hover {
   transform: translateY(-4px);
+  border-color: rgba(167, 94, 56, 0.24);
   box-shadow: var(--shadow-md);
+}
+
+.feature-card > img {
+  border-bottom: 2px solid rgba(167, 94, 56, 0.45);
+  transition: transform 0.7s var(--ease-smooth);
+}
+
+.feature-card:hover > img {
+  transform: scale(1.035);
 }
 
 .feature-card-body {
@@ -1370,14 +1400,18 @@ section {
   width: 100%;
   height: clamp(190px, 22vw, 260px);
   object-fit: cover;
+  border: 2px solid transparent;
   border-radius: 12px;
+  background: linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box, var(--media-edge) border-box;
+  outline: 1px solid rgba(31, 51, 41, 0.34);
+  outline-offset: -6px;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(31, 47, 39, 0.12);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
 }
 
 .gallery-item:hover {
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.015);
   box-shadow: var(--shadow-md);
 }
 
@@ -1396,16 +1430,17 @@ section {
 .video-item {
   border-radius: var(--radius-md);
   overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--bg-elevated), var(--bg-elevated)) padding-box, var(--media-edge) border-box;
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth), border-color 0.35s ease;
 }
 
 .video-item:hover {
   transform: translateY(-4px);
+  border-color: rgba(167, 94, 56, 0.24);
   box-shadow: var(--shadow-md);
 }
 
@@ -1824,7 +1859,7 @@ section {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.35s var(--ease-smooth), background 0.25s ease;
 }
 
 .social-link svg {
@@ -1857,6 +1892,17 @@ section {
 }
 
 /* ---------- Lightbox & Login Modal ---------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
