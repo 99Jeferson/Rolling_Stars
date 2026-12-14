@@ -1005,7 +1005,16 @@ document.querySelectorAll(".faq-question").forEach((btn) => {
   btn.addEventListener("click", () => {
     const item = btn.closest(".faq-item");
     if (!item) return;
-    const isOpen = item.classList.toggle("open");
+
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item.open").forEach((openItem) => {
+      openItem.classList.remove("open");
+      const openButton = openItem.querySelector(".faq-question");
+      if (openButton) openButton.setAttribute("aria-expanded", "false");
+    });
+
+    const isOpen = !wasOpen;
+    item.classList.toggle("open", isOpen);
     btn.setAttribute("aria-expanded", String(isOpen));
   });
 });

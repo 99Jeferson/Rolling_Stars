@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Learn about Rolling Star Cottages & Lounge in Warr, Zombo District, Uganda — our hospitality story, amenities, and frequently asked guest questions." />
+  <meta name="theme-color" content="#f7f4ed" />
   <title>About &amp; FAQ — Rolling Star Cottages &amp; Lounge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -40,17 +41,18 @@
         <article class="tier-card">
           <div class="tier-media">
             <img src="images_vids/IMG-20260407-WA0061.jpg" alt="Rolling Star property grounds" loading="lazy" decoding="async" />
-            <div class="media-placeholder media-placeholder--compact">
-              <span class="media-placeholder-badge">Photo Placeholder</span>
-              <strong>Hospitality Team &amp; Reception</strong>
-              <span>Add a welcoming photo of the Rolling Star reception desk or staff here.</span>
-            </div>
           </div>
           <div class="tier-content">
             <p class="eyebrow">Why Guests Choose Rolling Star</p>
             <h3>A Calm Sanctuary in Warr</h3>
             <p>Whether you are visiting Zombo District on NGO or business assignments, stopping over with family, or celebrating a milestone, we combine modern conveniences with the unhurried pace of cottage living.</p>
             <p>Every stay is backed by attentive 24-hour reception, reliable Wi-Fi, secure gated parking, fresh morning breakfast, and seamless online booking with Mobile Money.</p>
+            <div class="amenity-pills" aria-label="Guest amenities">
+              <span class="amenity-pill">24-hour reception</span>
+              <span class="amenity-pill">Free high-speed Wi-Fi</span>
+              <span class="amenity-pill">Secure parking</span>
+              <span class="amenity-pill">Daily breakfast</span>
+            </div>
             <div class="tier-pricing-bar">
               <div class="tier-rate">18 Private Cottages<strong>Standard, Deluxe &amp; Suites</strong></div>
               <a href="booking.html" class="primary-btn">Book Your Stay</a>
@@ -69,38 +71,50 @@
 
       <div class="faq-list">
         <div class="faq-item open">
-          <button class="faq-question" type="button" aria-expanded="true">What are your check-in and check-out times?</button>
-          <div class="faq-answer">
+          <button class="faq-question" type="button" id="faq-question-1" aria-expanded="true" aria-controls="faq-answer-1">What are your check-in and check-out times?</button>
+          <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
             <p>Check-in begins at <strong>2:00 PM</strong> and check-out is at <strong>11:00 AM</strong>. Need early check-in or late check-out? Contact reception in advance and we'll gladly accommodate whenever room availability permits.</p>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">How does the UGX 50,000 commitment fee work?</button>
-          <div class="faq-answer">
+          <button class="faq-question" type="button" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">How does the UGX 50,000 commitment fee work?</button>
+          <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
             <p>To lock in your chosen room number, we require a flat UGX 50,000 commitment deposit via MTN Mobile Money or Airtel Money (your room is held for 15 minutes while you complete payment). That deposit is subtracted from your total bill, and you pay the remaining balance at reception upon check-in.</p>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">Is breakfast and Wi-Fi included in the room rate?</button>
-          <div class="faq-answer">
+          <button class="faq-question" type="button" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">Is breakfast and Wi-Fi included in the room rate?</button>
+          <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
             <p>Yes! All Standard Cottages, Deluxe Double Rooms, and VIP Executive Suites include complimentary daily breakfast, free high-speed Wi-Fi, and secure on-site parking.</p>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">Can I choose my exact room number online?</button>
-          <div class="faq-answer">
+          <button class="faq-question" type="button" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">Can I choose my exact room number online?</button>
+          <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
             <p>Yes. When you select your check-in date, check-out date, and room tier on our booking form, you'll see live room-by-room availability and can tap any available room number to reserve it.</p>
           </div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" type="button" aria-expanded="false">Can I extend my stay or book for a group?</button>
-          <div class="faq-answer">
+          <button class="faq-question" type="button" id="faq-question-5" aria-expanded="false" aria-controls="faq-answer-5">Can I extend my stay or book for a group?</button>
+          <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5">
             <p>Absolutely. Reception can extend active stays subject to availability, and our team welcomes group or workshop bookings — just reach out on WhatsApp (+256 709 596 556) or via our Contact page.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <div class="container">
+        <p class="eyebrow">Plan Your Stay</p>
+        <h2>Come for Comfort. Leave with a Memory.</h2>
+        <p>Choose your cottage, select your exact room, and arrive knowing every detail is ready.</p>
+        <div class="booking-preview-actions" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.85rem;">
+          <a href="booking.html" class="primary-btn">Check Availability</a>
+          <a href="contact.html" class="secondary-btn secondary-btn--light">Talk to Reception</a>
         </div>
       </div>
     </section>
