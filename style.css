@@ -439,7 +439,8 @@ section {
   color: #f3c499;
 }
 
-.hero-content h1 {
+.hero-content h1,
+.hero-content h2 {
   margin: 0 0 0.85rem;
   color: #fff;
   font-family: var(--font-display);

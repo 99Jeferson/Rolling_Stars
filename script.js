@@ -1170,6 +1170,7 @@ const loginMessage = document.getElementById("login-message");
 
 function openLogin() {
   if (!loginModal) return;
+  closeMobileNav();
   loginModal.hidden = false;
   loginModal.classList.add("open");
   document.body.classList.add("modal-open");
