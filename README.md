@@ -1,6 +1,6 @@
 # Rolling Stars Cottages & Lounge — Full-Stack Booking
 
-A full-stack hotel site with **real booking** and a **booking dashboard**. Built with HTML, CSS, vanilla JavaScript, Node.js, Express, and SQLite.
+A full-stack hotel site with **real booking** and a **booking dashboard**. Built with HTML, CSS, vanilla JavaScript, Node.js, Express, and PostgreSQL.
 
 ---
 
@@ -11,16 +11,31 @@ A full-stack hotel site with **real booking** and a **booking dashboard**. Built
    npm install
    ```
 
-2. **Start the server**
+2. **Configure PostgreSQL**
+
+   Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it. Set `DB_USER=postgres`, `DB_HOST=localhost`, `DB_NAME=rollingstar_db`, `DB_PASSWORD=rollingstars_dev`, and `DB_PORT=5432` in `.env`. If `.env` does not exist yet, copy `.env.example` to create it; preserve any existing email or payment settings.
+
+   Start PostgreSQL from the project directory:
+   ```bash
+   docker compose up -d
+   ```
+
+   This downloads and starts PostgreSQL 16, creates the `rollingstar_db` database, and keeps its data in a Docker volume. The app creates its booking table when it starts.
+
+   Start PostgreSQL before the Node server. If the Node server is already running, restart it after PostgreSQL is ready so the app can initialize its tables.
+
+   If you prefer the native Windows installer, download it from [postgresql.org/download/windows](https://www.postgresql.org/download/windows/). Create a database named `rollingstar_db`, then set `DB_USER`, `DB_PASSWORD`, `DB_HOST=localhost`, and `DB_PORT=5432` in `.env` to match the PostgreSQL account and server you configured.
+
+3. **Start the server**
    ```bash
    npm start
    ```
 
-3. **Open in browser**
+4. **Open in browser**
    - Home & booking: [http://localhost:3000](http://localhost:3000)
    - Dashboard: [http://localhost:3000/dashboard.html](http://localhost:3000/dashboard.html)
 
-The server serves the site and the API. Bookings are stored in `bookings.db` (SQLite) in the project root.
+The server serves the site and API. Bookings are stored in PostgreSQL. If the server reports `ECONNREFUSED`, make sure PostgreSQL is running and listening on the host and port in `.env`.
 
 ---
 
@@ -53,7 +68,8 @@ The server serves the site and the API. Bookings are stored in `bookings.db` (SQ
 ├── script.js        # Home page logic + form → API
 ├── dashboard.js     # Dashboard fetch + table + cancel
 ├── server.js        # Express app + static + API routes
-├── db.js            # SQLite init + create/get/delete bookings
+├── db.js            # PostgreSQL init + booking queries
+├── docker-compose.yml # Local PostgreSQL service
 ├── package.json
 ├── favicon.svg
 ├── netlify.toml     # (for static-only deploy)
@@ -74,7 +90,7 @@ Static hosts (Netlify, Vercel, GitHub Pages) only serve static files. To run the
 2. Go to [railway.app](https://railway.app) → **New Project** → **Deploy from GitHub**.
 3. Select the repo; Railway detects Node. Set **Start Command**: `npm start`, **Root Directory**: `.`
 4. Add a **Public Domain** in Settings. Use that URL as the site (e.g. `https://your-app.railway.app`).
-5. SQLite will persist on the volume; for production at scale consider adding PostgreSQL later.
+5. Configure a managed PostgreSQL database using the hosting provider's environment variables. Do not use the local development password in production.
 
 ### Option 2: Render
 
@@ -95,7 +111,7 @@ Run `npm start` and expose the app on the port provided by the host (often `proc
 
 - **Headers:** For static-only deploys, `netlify.toml` / `vercel.json` set security headers. When you deploy the Node app, set similar headers in Express (e.g. `helmet`) or at the reverse proxy.
 - **Input:** User input is escaped in the front end; the API validates and trims body fields.
-- **Secrets:** Keep `.env` and `bookings.db` out of version control (see `.gitignore`). Copy `.env.example` to `.env` for local development and put database passwords, SMTP passwords, and provider API keys only in `.env`. Never commit or share the populated `.env` file.
+- **Secrets:** Keep `.env` out of version control (see `.gitignore`). Copy `.env.example` to `.env` for local development and put database passwords, SMTP passwords, and provider API keys only in `.env`. Never commit or share the populated `.env` file. The example database password is for local development only.
 - **Deployment:** Configure the same secrets as environment variables in your hosting provider rather than uploading `.env`.
 
 ---

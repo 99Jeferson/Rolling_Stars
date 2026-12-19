@@ -233,6 +233,27 @@ textarea {
   font-size: 0.78rem;
 }
 
+.language-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+}
+
+.language-selector select {
+  min-width: 112px;
+  min-height: 38px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text);
+  padding: 0.45rem 1.7rem 0.45rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .nav-toggle {
   display: none;
   width: 44px;
@@ -2491,6 +2512,16 @@ section {
   .site-header > .nav .nav-login-btn {
     align-self: flex-start;
     margin-top: 0.35rem;
+  }
+
+  .language-selector {
+    align-self: stretch;
+    justify-content: space-between;
+    padding: 0.45rem 0;
+  }
+
+  .language-selector select {
+    width: min(180px, 65%);
   }
 
   .booking-form {

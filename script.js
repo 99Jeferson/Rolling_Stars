@@ -1294,9 +1294,13 @@ function initChatWidget() {
     bubble.classList.add("active");
     widget.classList.add("open");
     if (!msgs.children.length) {
+      const locale = window.RollingStarI18n ? window.RollingStarI18n.getLocale() : "en";
+      const greeting = window.RollingStarI18n
+        ? window.RollingStarI18n.translate(locale, "greeting")
+        : "Hello! Welcome to Rolling Star Cottages & Lounge.";
       addMessage(
         "bot",
-        "Hello! Welcome to Rolling Star Cottages & Lounge. Ask me about rooms, UGX rates, check-in times, mobile money deposits, or directions to Warr, Zombo."
+        `${greeting} ${locale === "en" ? "Ask me about rooms, UGX rates, check-in times, mobile money deposits, or directions to Warr, Zombo." : ""}`.trim()
       );
     }
     if (input) input.focus();
@@ -1324,11 +1328,20 @@ function initChatWidget() {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({
+          message: text,
+          locale: window.RollingStarI18n ? window.RollingStarI18n.getLocale() : "en"
+        }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       typingDiv.remove();
-      if (data.reply) addMessage("bot", data.reply);
+      if (!res.ok) {
+        addMessage("bot", data.error || "I'm having trouble answering that right now. You can tap the WhatsApp link below to speak with reception.");
+      } else if (data.reply) {
+        addMessage("bot", data.reply);
+      } else {
+        addMessage("bot", "I didn't receive a response. Please try again or tap WhatsApp below to speak with reception.");
+      }
       if (data.social && data.social.whatsapp) {
         const waDiv = document.createElement("div");
         waDiv.style.cssText = "align-self:flex-start;margin-top:2px;";

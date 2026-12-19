@@ -1148,39 +1148,79 @@ app.post("/api/contact", async (req, res) => {
 
 // Chatbot API — answers common guest questions
 const chatResponses = {
-  greeting: "Hello! Welcome to Rolling Star Hotel. How can I help you today? You can ask about room types, pricing, booking, check-in/out times, or directions.",
-  rooms: "We have three room types:\n• **Standard** — UGX 120,000/night\n• **Deluxe** — UGX 180,000/night\n• **Suite** — UGX 250,000/night\n\nAll rooms include free Wi-Fi, breakfast, and parking.",
-  pricing: "Room rates per night:\n• Standard: UGX 120,000\n• Deluxe: UGX 180,000\n• Suite: UGX 250,000\n\nA commitment fee of UGX 50,000 is required to reserve. The balance is paid at check-in.",
-  booking: "To book a room:\n1. Go to the booking section on our website\n2. Choose your dates and room type\n3. Select a room number\n4. Pay the commitment fee of UGX 50,000 via MTN or Airtel Mobile Money\n\nYour room will be held. The balance is payable at the reception when you check in.",
-  checkin: "Check-in time is from **2:00 PM**. Check-out time is **11:00 AM**. Early check-in and late check-out are available on request at the reception.",
-  payment: "We accept:\n• MTN Mobile Money\n• Airtel Money\n• Card payments (online)\n\nA commitment fee of UGX 50,000 is required to secure your booking. The remaining balance is paid at the Rolling Star Hotel Reception during check-in.",
-  location: "We are located in **Gulu City, Uganda**. For exact directions, please contact us on WhatsApp or call the hotel reception.",
-  contact: "You can reach us:\n• Phone: +256 709 596 556\n• Email: rollingstars33@gmail.com\n• WhatsApp: Tap the WhatsApp button below to chat with us instantly!",
-  thanks: "You're welcome! If you have more questions, feel free to ask. You can also continue this conversation on WhatsApp by tapping the button below. Have a wonderful day!",
-  fallback: "I'm not sure I understood that. Here's what I can help with:\n• Room types and prices\n• How to book\n• Check-in/Check-out times\n• Payment methods\n• Location and contact info\n\nOr you can tap the WhatsApp button below to speak with our team directly.",
+  greeting: "Hello! Welcome to Rolling Star Cottages & Lounge. How can I help you? I can answer questions about rooms, prices, booking, check-in, Mobile Money, dining, location, and contact details.",
+  rooms: "Rolling Star has 18 private cottages across three tiers:\n• Standard Cottages — Rooms 1–8 — UGX 120,000/night\n• Deluxe Double Rooms — Rooms 1–6 — UGX 180,000/night\n• VIP Executive Suites — Rooms 1–4 — UGX 250,000/night\n\nStandard cottages sleep up to 2–3 guests, Deluxe rooms up to 3–4, and Executive Suites up to 4–6.",
+  pricing: "Nightly room rates:\n• Standard Cottage: UGX 120,000\n• Deluxe Double Room: UGX 180,000\n• VIP Executive Suite: UGX 250,000\n\nA flat UGX 50,000 commitment fee holds your selected room for 15 minutes while you complete payment. The fee is deducted from the stay total; the remaining balance is paid at reception.",
+  booking: "To reserve a room:\n1. Choose your check-in and check-out dates.\n2. Select a room tier and exact available room number.\n3. Provide your guest details and Mobile Money provider.\n4. Complete the UGX 50,000 commitment fee.\n\nThe commitment fee holds the room for 15 minutes. The remaining balance is paid at reception on check-in.",
+  checkin: "Check-in begins at 2:00 PM and check-out is at 11:00 AM. Early check-in or late check-out may be arranged in advance, subject to room availability.",
+  payment: "The commitment fee is UGX 50,000 and can be paid through MTN Mobile Money or Airtel Money. It is deducted from the total stay, and the remaining balance is settled at reception on check-in.",
+  location: "Rolling Star Cottages & Lounge is in **Warr, Zombo District, Uganda**, in the West Nile region. Please use the Contact page map or tap WhatsApp for exact arrival directions.",
+  gulu: "Rolling Star Cottages & Lounge is in **Warr, Zombo District, Uganda**, not Gulu City.",
+  contact: "You can reach Rolling Star:\n• Phone/WhatsApp: +256 709 596 556\n• Email: rollingstars33@gmail.com\n• Address: Warr, Zombo District, Uganda\n\nReception can help with bookings, group stays, directions, and transfer requests.",
+  amenities: "All Standard, Deluxe, and VIP Executive accommodation includes complimentary daily breakfast, free high-speed Wi-Fi, secure on-site parking, and access to 24-hour reception. Other amenities vary by room tier.",
+  dining: "Rolling Star offers complimentary daily breakfast as well as local Ugandan and continental dining in the lounge and dining areas. The lounge serves drinks and relaxed evening hospitality.",
+  groups: "Rolling Star welcomes group stays, workshops, family gatherings, team retreats, and special events. Subject to availability, reception can help coordinate cottages and event arrangements.",
+  locationDirections: "Rolling Star Cottages & Lounge is located in **Warr, Zombo District, Uganda**. Use the map on our Contact page for the area, or call/WhatsApp reception at +256 709 596 556 for exact directions or transfer arrangements.",
+  about: "Rolling Star Cottages & Lounge is a calm hospitality property in Warr, Zombo District, offering 18 private cottages, daily breakfast, high-speed Wi-Fi, secure parking, and 24-hour reception.",
+  thanks: "You're welcome! You can continue on WhatsApp with reception if you need a specific arrangement.",
+  fallback: "I can help with room types and nightly rates, exact room booking, check-in and check-out, Mobile Money deposits, location and directions, dining, amenities, group stays, or reception contact details. For a specific or live-arrangement question, please tap the WhatsApp button to speak with reception.",
+};
+
+const chatTranslations = {
+  lg: {
+    greeting: "Mirembe! Tukwaniriza ku Rolling Star Cottages & Lounge. Tuyinza okukuyamba ku bisenge, emiwendo, okwoleka, okujja, okusasula, emmere, ekifo oba okutukwatako.",
+    location: "Rolling Star Cottages & Lounge eri mu Warr, mu disitulikiti ya Zombo, Uganda, mu kitundu kya West Nile.",
+    rooms: "Tulina ebisenge 18: Standard UGX 120,000, Deluxe UGX 180,000, na VIP Executive Suite UGX 250,000 buli kiro.",
+    pricing: "Emiwendo buli kiro: Standard UGX 120,000, Deluxe UGX 180,000, VIP Executive UGX 250,000. Okuteeka ekifo kyetaaga UGX 50,000.",
+    booking: "Okubookinga, londa olunaku lw'ojja n'olw'ova, ekisenge ky'oyagala, era olime UGX 50,000 nga okusasula okw'oku luggya.",
+    checkin: "Okujja kutandika ku 2:00 PM, n'okuvayo ku 11:00 AM.",
+    payment: "Sasula UGX 50,000 nga commitment fee ku MTN Mobile Money oba Airtel Money. Ssente ezisigadde zisasalibwa ku reception.",
+    contact: "Essimu/WhatsApp: +256 709 596 556. Email: rollingstars33@gmail.com.",
+    fallback: "Nnyinza okukuyamba ku bisenge, emiwendo, okwoleka, okusasula, emmere, ekifo, n'okutukwatako."
+  },
+  sw: {
+    greeting: "Habari! Karibu Rolling Star Cottages & Lounge. Ninaweza kusaidia kuhusu vyumba, bei, nafasi, kuingia, malipo, chakula, mahali, au mawasiliano.",
+    location: "Rolling Star Cottages & Lounge iko Warr, Wilaya ya Zombo, Uganda, katika eneo la West Nile.",
+    rooms: "Tuna vyumba 18: Standard UGX 120,000, Deluxe UGX 180,000, na VIP Executive Suite UGX 250,000 kwa usiku.",
+    pricing: "Bei kwa usiku: Standard UGX 120,000, Deluxe UGX 180,000, VIP Executive UGX 250,000. Ada ya kuhifadhi ni UGX 50,000.",
+    booking: "Chagua tarehe, aina ya chumba, chumba unachotaka, kisha lipa ada ya kuhifadhi UGX 50,000.",
+    checkin: "Kuingia ni kuanzia saa 2:00 PM; kutoka ni saa 11:00 AM.",
+    payment: "Ada ya kuhifadhi ni UGX 50,000 kupitia MTN Mobile Money au Airtel Money. Salio hulipwa kwenye reception.",
+    contact: "Simu/WhatsApp: +256 709 596 556. Barua pepe: rollingstars33@gmail.com.",
+    fallback: "Naweza kusaidia kuhusu vyumba, bei, uhifadhi, kuingia, malipo, chakula, mahali, au mawasiliano."
+  },
 };
 
 function getChatResponse(message) {
-  const msg = (message || '').toLowerCase().trim();
-  if (/^(hi|hello|hey|good morning|good evening|good afternoon)/.test(msg)) return chatResponses.greeting;
-  if (/(room|type|standard|deluxe|suite|cottage)/.test(msg) && !/(price|cost|rate|fee|pay)/.test(msg)) return chatResponses.rooms;
-  if (/(price|cost|how much|rate|fee|pay|amount)/.test(msg)) return chatResponses.pricing;
-  if (/(book|reserve|reservation|how to)/.test(msg)) return chatResponses.booking;
-  if (/(check.in|check.out|time|arrive|leave|when)/.test(msg)) return chatResponses.checkin;
-  if (/(payment|mobile money|mtn|airtel|method)/.test(msg)) return chatResponses.payment;
-  if (/(location|where|address|direction|gulu|find)/.test(msg)) return chatResponses.location;
-  if (/(contact|phone|call|email|reach|talk)/.test(msg)) return chatResponses.contact;
-  if (/(thank|thanks|appreciate)/.test(msg)) return chatResponses.thanks;
-  return chatResponses.fallback;
+  const msg = String(message || '').toLowerCase().replace(/[^\w\s+\-]/g, ' ').replace(/\s+/g, ' ').trim();
+  let category = 'fallback';
+  if (/^(hi|hello|hey|good morning|good evening|good afternoon|mirembe|habari|mbote|iri|wajoli|mulamwa|nimashemererwa|o'ce)/.test(msg)) category = 'greeting';
+  else if (/(gulu|is this in gulu|located in gulu)/.test(msg)) category = 'gulu';
+  else if (/(location|where is|address|where located|direction|find us|how do i get|which district|which city|iko wapi|mahali gani|eri wa|eli wa|tugiwa|kabedo|nkwang|ani)/.test(msg)) category = 'location';
+  else if (/(price|cost|how much|rate|fee|deposit|commitment)/.test(msg)) category = 'pricing';
+  else if (/(room|type|standard|deluxe|suite|cottage|how many rooms|capacity|sleep)/.test(msg)) category = 'rooms';
+  else if (/(book|reserve|reservation|how to)/.test(msg)) category = 'booking';
+  else if (/(check.in|check.out|time|arrive|leave|early check|late check)/.test(msg)) category = 'checkin';
+  else if (/(payment|mobile money|mtn|airtel|pay|card)/.test(msg)) category = 'payment';
+  else if (/(contact|phone|call|email|reach|talk)/.test(msg)) category = 'contact';
+  else if (/(breakfast|wifi|wi fi|parking|amenit|24 hour|reception)/.test(msg)) category = 'amenities';
+  else if (/(breakfast|dinner|lunch|food|eat|dining|lounge|drink|meal)/.test(msg)) category = 'dining';
+  else if (/(group|groups|workshop|team|event|family|retreat|celebration)/.test(msg)) category = 'groups';
+  else if (/(about|story|hotel|property|warr|zombo)/.test(msg)) category = 'about';
+  else if (/(thank|thanks|appreciate)/.test(msg)) category = 'thanks';
+  return category;
 }
 
 app.post('/api/chat', async (req, res) => {
   try {
-    const { message } = req.body;
+    const { message, locale } = req.body;
     if (!message || typeof message !== 'string') {
       return res.status(400).json({ error: 'Message is required' });
     }
-    const reply = getChatResponse(message);
+    const category = getChatResponse(message);
+    const safeLocale = chatTranslations[locale] ? locale : 'en';
+    const translatedReply = chatTranslations[safeLocale] && chatTranslations[safeLocale][category];
+    const reply = translatedReply || chatResponses[category] || chatResponses.fallback;
     res.json({ reply, social: { whatsapp: WHATSAPP_NUMBER, instagram: INSTAGRAM_HANDLE, tiktok: TIKTOK_HANDLE, youtube: YOUTUBE_URL } });
   } catch (err) {
     console.error('Chat error:', err);
@@ -1439,7 +1479,7 @@ app.post('/api/payments/flutterwave/webhook', async (req, res) => {
 });
 
 // Start background job to expire reservations
-setInterval(async () => {
+const reservationExpirationJob = setInterval(async () => {
   try {
     const expired = await expireReservations();
     if (expired && expired.length > 0) {
@@ -1449,3 +1489,4 @@ setInterval(async () => {
     console.error('Reservation expiration job error:', err);
   }
 }, 60 * 1000); // every 60 seconds
+reservationExpirationJob.unref();
